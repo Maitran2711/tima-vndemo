@@ -97,7 +97,10 @@ const STORY=7; // số giây hiển thị mỗi gói
   r+=`<path d="${p}" stroke="url(#${id})"/>`;if(k>=from&&k%3===1)r+=`<path class="run" style="animation-delay:${-(k*1.7%7).toFixed(1)}s" d="${p.replace(/^M\S+/,'M'+(x-60))}"/>`}return r};
  let r=lines(15,'hR',4);
  for(let k=0;k<6;k++){const x=1350+24.5*k,y=770.5-49.2*k;r+=`<path d="M1440 ${y}H${x}Q${x-16} ${y} ${x-28} ${y+13}L${x-90} ${y+82}" stroke="${O}" stroke-opacity="${(.26-k*.035).toFixed(2)}"/>`}
- $('.how .fr').innerHTML=`<defs>${grad('hR',960,560,1440,800,[[0,0],[.3,.34],[.7,.6],[1,.95]])}</defs><g transform="translate(20 70)">${r}</g>`;
+ $('.how .fr').innerHTML=`<defs>${grad('hR',960,560,1440,800,[[0,0],[.3,.34],[.7,.6],[1,.95]])}</defs><g transform="translate(-87 354) rotate(-15)">${r}</g>`;
+ let l='';for(let k=0;k<12;k++){const x=202+11.1*k,y=553.5-53.85*k,a=x-135,b=y-110; // x,y: đầu nhọn; a,b: đỉnh cong
+  l+=`<path d="M${x} ${y}L${a+52} ${b+24}C${a+34} ${b+5} ${a+12} ${b-5} ${a-12} ${b+1.5}L${a-70} ${b+17}Q${a-87} ${b+22} ${a-102} ${b+13}L${a-202} ${b-52}" stroke="url(#hL)"/><path d="M${x} ${y}l-122 32" stroke="url(#hT)"/>`}
+ $('.how .fl').innerHTML=`<defs>${grad('hL',-10,0,120,95,[[0,.1],[1,.62]])}${grad('hT',193,39,303,62,[[0,0],[1,.5]])}</defs>`+l;
  $('.say .fr').innerHTML=`<defs>${grad('sR',1276,0,1428,76,[[0,0],[.5,.3],[1,.95]])}</defs><g transform="translate(520 21.800) scale(.712)">${lines(13,'sR',5)}</g>`}
 {const b=$('.p2pbox');b.scrollLeft=(b.scrollWidth-b.clientWidth)/2}
 
