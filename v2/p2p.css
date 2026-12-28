@@ -1,0 +1,21 @@
+/* Vòng P2P Lending 3D */
+.p2p{position:relative;width:100%;max-width:1905px;margin:auto;aspect-ratio:1905/880}
+.p2p *{box-sizing:border-box}
+.p2p-stage{position:absolute;left:0;top:0;width:1905px;height:880px;transform-origin:0 0}
+.p2p-stage>svg,.p2p-base{position:absolute;inset:0;width:1905px;height:880px;max-width:none;display:block;pointer-events:none}
+.p2p-tag{fill:#FFD9C8;opacity:0;transition:opacity .35s}.p2p-tag.on{opacity:1}
+.p2p-node{fill:none;stroke:#F25424;stroke-width:5;opacity:0;transform-box:fill-box;transform-origin:center}
+.p2p-node.on{animation:p2p-ping 1s ease-out}
+@keyframes p2p-ping{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.28)}}
+/* Hai nút Bên đi vay / Bên cho vay: khung 270x270 */
+.p2p-coin{position:absolute;top:170px;width:270px;height:270px;perspective:620px;pointer-events:none}
+.p2p-coin .p2p-l>*{width:270px;height:270px}
+.p2p-coin+.p2p-hit{top:180px;width:250px;height:250px}
+/* Bánh xe 3D: tâm (945,514), khung 720x720 */
+.p2p-wheel{position:absolute;left:585px;top:154px;width:720px;height:720px;perspective:1300px;pointer-events:none}
+.p2p-l{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.p2p-l>*{position:absolute;inset:0;width:720px;height:720px;max-width:none;display:block}
+.p2p-l>i{border-radius:50%}
+.p2p-hit{position:absolute;left:595px;top:164px;width:700px;height:700px;border-radius:50%;cursor:grab;touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}
+.p2p-hit:active{cursor:grabbing}
+.p2p-hit:focus-visible{outline:4px solid #F25424;outline-offset:8px}
