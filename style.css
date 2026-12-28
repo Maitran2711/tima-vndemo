@@ -156,8 +156,8 @@ section{position:relative}
 .cards{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:38px;padding:4px 0 12px;scrollbar-width:none}
 .cards figure{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;background:#fff;border:1px solid #FCE0D0;border-radius:18px;padding:32px 30px;transition:transform .35s,box-shadow .35s}
 .cards figure:hover{transform:translateY(-4px);box-shadow:0 18px 34px -22px #a5481a80}
-.cards .lg{height:40px;display:flex;align-items:center;margin-bottom:18px}.cards .lg{justify-content:space-between}.cards .lg em{font-style:normal;font-size:13px;color:var(--mut);border:1px dashed #d9c3b6;border-radius:99px;padding:3px 11px}.cards .lg i{font-style:normal;background:#FFE9DB;color:var(--or);border-radius:6px;padding:7px 20px;font-size:15px}
-.cards figcaption{display:grid;grid-template-columns:44px 1fr;gap:0 12px;margin-top:20px;font-size:14px;color:var(--mut);line-height:1.45}.cards figcaption>img{border:1px solid #F1E3DA}.cards figcaption>i,.cards figcaption>img{grid-row:1/3;object-fit:cover;width:44px;height:44px;border-radius:50%;background:#FFE9DB}.cards figcaption b{color:var(--ink);font-weight:600;font-size:15px}
+.cards .lg{height:40px;display:flex;align-items:center;gap:10px;margin-bottom:18px;font-weight:700;font-size:17px;letter-spacing:-.01em}.cards .lg svg{width:32px;height:32px;flex:none}
+.cards figcaption{display:grid;grid-template-columns:44px 1fr;gap:0 12px;margin-top:20px;font-size:14px;color:var(--mut);line-height:1.45}.cards figcaption>i{display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--or)}.cards figcaption>img{border:1px solid #F1E3DA}.cards figcaption>i,.cards figcaption>img{grid-row:1/3;object-fit:cover;width:44px;height:44px;border-radius:50%;background:#FFE9DB}.cards figcaption b{color:var(--ink);font-weight:600;font-size:15px}
 
 /* ỨNG DỤNG */
 .app{padding:80px 0}.app>.w{background:var(--cream);overflow:clip;border-radius:28px;display:grid;grid-template-columns:1fr 580px;padding:64px 50px 52px 64px;align-items:center;gap:20px}
