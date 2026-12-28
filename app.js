@@ -232,7 +232,7 @@ chips.forEach((c,i)=>c.onclick=()=>{play(i);if(show.getBoundingClientRect().top<
 /* ===== Hiện dần: cuộn đến đâu, từng mục hiện đến đó =====
    Thêm/bớt mục tại đây. Kiểu: up (từ dưới lên), lf (từ trái), rt (từ phải), zo (phóng nhẹ) */
 const SHOW={
- up:'.two .eye,.two h2,.two>p,.tabs,.info>*:not(.facts),.facts li,.how .eye,.how h2,.how .lead,.swipe,.num .eye,.num h2,.num li,.trust .eye,.trust h2,.logos img,.say .eye,.say h2,.app>.w,.app .eye,.app h2,.app li,.app .get,.chips button,.note,.news h2,.fl button,.gridn a,.cols>div,.appbar',
+ up:'.two .eye,.two h2,.two>p,.tabs,.info>*:not(.facts),.facts li,.how .eye,.how h2,.how .lead,.swipe,.num .eye,.num h2,.num li,.trust .eye,.trust h2,.logos img,.say .eye,.say h2,.app>.w,.app .eye,.app h2,.app li,.app .get,.chips button,.note,.news h2,.fl button,.gridn a,.cols>div,.hh,.hb li,.hl,.appbar',
  rt:'.pic,.arr,.cards figure,.more',
  zo:'.p2pbox,.aw>div,.show'};
 const STEP=90; // khoảng cách giữa các mục hiện cùng lúc (mili giây)
@@ -244,4 +244,6 @@ if(!calm){
   {rootMargin:'0px 0px -12% 0px'});
  for(const k in SHOW)$$(SHOW[k]).forEach(t=>{t.classList.add('rv',k+'0');seen.observe(t)});
 }
+/* Tìm cửa hàng theo tỉnh, thành */
+{const bs=$$('.ct button'),ls=$$('.hb li');bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));ls.forEach(l=>l.classList.toggle('off',!!b.dataset.t&&l.dataset.t!==b.dataset.t));$('.hb').classList.toggle('on',!!b.dataset.t);$('.hb').scrollLeft=0})}
 }
