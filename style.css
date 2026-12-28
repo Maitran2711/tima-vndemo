@@ -289,4 +289,4 @@ section{position:relative}
 @media(max-width:360px){.show{margin-left:-8px;margin-right:-8px;width:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-.cards .tm .lg img{width:auto;display:block}.cards .tm .lg em{margin-left:auto;font-style:normal;font-weight:500;font-size:12px;letter-spacing:0;color:var(--mut);background:#FFF3EA;border-radius:99px;padding:4px 10px;white-space:nowrap}.cards .tm figcaption>i{background:#FFF0E6}
+.cards .tm .lg img{width:auto;display:block}.cards .tm figcaption>i{background:#FFF0E6}
