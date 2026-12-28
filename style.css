@@ -288,3 +288,5 @@ section{position:relative}
 @media(max-width:385px){.acts{grid-template-columns:1fr}}
 @media(max-width:360px){.show{margin-left:-8px;margin-right:-8px;width:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.cards .tx{}.cards .tm .lg img{width:auto;display:block}
