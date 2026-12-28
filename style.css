@@ -120,9 +120,9 @@ section{position:relative}
 .how{background:#FFF3EA;padding:84px 0 70px;text-align:center;overflow:hidden}
 .how .glow{position:absolute;left:50%;top:50%;width:min(1010px,150vw);height:min(640px,86%);transform:translate(-53%,-50%) rotate(11deg);background:radial-gradient(closest-side,#fffdfc 58%,#fffdfc00)}
 .how .w{position:relative}.how p.lead{font-size:18px;max-width:720px;margin:12px auto 26px;color:var(--tx)}
-.how>svg{position:absolute;pointer-events:none}.how .fl{left:0;top:0;width:210px;height:430px}.how .fr{right:0;top:0;height:100%;width:auto}
-.how .flow .run{stroke:#F58A4B;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:46 1400;stroke-dashoffset:46;animation:dash 7s linear infinite}@keyframes dash{to{stroke-dashoffset:-760}}
-@media(max-width:900px){.how .flow{opacity:.55}.how .fl{width:120px;height:246px}.how .fr{height:70%;top:auto;bottom:0}}
+.how>svg,.say>svg,.how>.fl,.say>.fl{position:absolute;pointer-events:none;max-width:none}.how .fl{left:0;top:0;width:max(1150px,79.86vw)}.say .fl{left:0;top:0;width:max(715px,49.6vw)}.say .w{position:relative}.say .fr{right:0;top:0;height:100%;width:auto}.how .fr{right:0;top:0;height:100%;width:auto}
+.flow .run{stroke:#F58A4B;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:46 1400;stroke-dashoffset:46;animation:dash 7s linear infinite}@keyframes dash{to{stroke-dashoffset:-760}}
+@media(max-width:900px){.how .flow{opacity:.55}.how .fl{width:620px;opacity:.6}.say .fl{width:430px;opacity:.6}.say .flow{opacity:.45}.how .fr{height:70%;top:auto;bottom:0}}
 .p2pbox{max-width:1090px;margin:auto;scrollbar-width:none}.swipe{display:none}
 
 /* CON SỐ, ĐỐI TÁC, GIẢI THƯỞNG */
@@ -149,7 +149,7 @@ section{position:relative}
 @keyframes pop{40%{transform:scale(1.9)}}
 
 /* CHIA SẺ */
-.say{background:#FFF4EA;padding:76px 0 80px}.say .hd{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.say{overflow:hidden;background:linear-gradient(#FFF3EA,#fff);padding:76px 0 80px}.say .hd{display:flex;justify-content:space-between;align-items:end;gap:20px}
 .arr{display:flex;gap:12px;flex:none}.arr button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--or);color:var(--or);background:#fff;transition:.25s}.arr button:hover{background:var(--or);color:#fff}
 .cards{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:38px;padding:4px 0 12px;scrollbar-width:none}
 .cards figure{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;background:#fff;border:1px solid #FCE0D0;border-radius:18px;padding:32px 30px;transition:transform .35s,box-shadow .35s}

@@ -90,17 +90,15 @@ const STORY=7; // số giây hiển thị mỗi gói
   pane.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hold(true)});pane.addEventListener('focusout',()=>hold(false))}}
 
 /* ===== Nét trang trí + căn giữa sơ đồ P2P trên điện thoại ===== */
-{ // nền mục "Sàn kết nối": nét vẽ theo thiết kế, thêm vài đốm sáng chạy dọc theo nét
+{ // nền mục "Sàn kết nối" và "Đối tác chia sẻ": đường gấp khúc bên phải + vài đốm sáng chạy dọc. Sóng bên trái là ảnh SVG trong img/
  const O='#F7A15C',grad=(id,x1,y1,x2,y2,st)=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st.map(([o,a])=>`<stop offset="${o}" stop-color="${O}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
- let r='',l='';
- for(let k=0;k<15;k++){const x=1466-24.7*k,y=0.3+49.1*k;
+ const lines=(n,id,from)=>{let r='';for(let k=0;k<n;k++){const x=1466-24.7*k,y=0.3+49.1*k;
   const p=`M${x-190} ${y}H${x-26}C${x-4} ${y} ${x+10} ${y+8} ${x+23} ${y+23}L${x+72} ${y+77}Q${x+81} ${y+87} ${x+95} ${y+87}H${x+150}C${x+188} ${y+87} ${x+212} ${y+106} ${x+227} ${y+134}L${x+318} ${y+300}`;
-  r+=`<path d="${p}" stroke="url(#hR)"/>`;if(k>3&&k%3===1)r+=`<path class="run" style="animation-delay:${-(k*1.7%7).toFixed(1)}s" d="${p.replace(/^M\S+/,'M'+(x-60))}"/>`}
+  r+=`<path d="${p}" stroke="url(#${id})"/>`;if(k>=from&&k%3===1)r+=`<path class="run" style="animation-delay:${-(k*1.7%7).toFixed(1)}s" d="${p.replace(/^M\S+/,'M'+(x-60))}"/>`}return r};
+ let r=lines(15,'hR',4);
  for(let k=0;k<6;k++){const x=1350+24.5*k,y=770.5-49.2*k;r+=`<path d="M1440 ${y}H${x}Q${x-16} ${y} ${x-28} ${y+13}L${x-90} ${y+82}" stroke="${O}" stroke-opacity="${(.26-k*.035).toFixed(2)}"/>`}
- for(let k=0;k<14;k++){const x=202.500-16.3*k,y=27.5+32.5*k;
-  l+=`<path d="M${x} ${y}H${x-80}Q${x-98} ${y} ${x-112} ${y+16}L${x-260} ${y+190}" stroke="url(#hL)"/><path d="M${x} ${y}L${x-38} ${y-76}C${x-52} ${y-108} ${x-66} ${y-127} ${x-90} ${y-127}H${x-106}Q${x-114} ${y-127} ${x-121} ${y-135}L${x-180} ${y-203}" stroke="${O}" stroke-opacity=".24"/>`}
  $('.how .fr').innerHTML=`<defs>${grad('hR',960,560,1440,800,[[0,0],[.3,.34],[.7,.6],[1,.95]])}</defs><g transform="translate(20 70)">${r}</g>`;
- $('.how .fl').innerHTML=`<defs>${grad('hL',30,60,130,230,[[0,1],[.35,.62],[1,.3]])}</defs>`+l}
+ $('.say .fr').innerHTML=`<defs>${grad('sR',1276,0,1428,76,[[0,0],[.5,.3],[1,.95]])}</defs><g transform="translate(520 21.800) scale(.712)">${lines(13,'sR',5)}</g>`}
 {const b=$('.p2pbox');b.scrollLeft=(b.scrollWidth-b.clientWidth)/2}
 
 /* ===== Con số đếm lên ===== */
