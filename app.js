@@ -271,7 +271,7 @@ chips.forEach((c,i)=>c.onclick=()=>{play(i);if(show.getBoundingClientRect().top<
 /* ===== Hiện dần: cuộn đến đâu, từng mục hiện đến đó =====
    Thêm/bớt mục tại đây. Kiểu: up (từ dưới lên), lf (từ trái), rt (từ phải), zo (phóng nhẹ) */
 const SHOW={
- up:'.two .eye,.two h2,.two>p,.tabs,.info>*:not(.facts),.facts li,.how .eye,.how h2,.how .lead,.swipe,.num .eye,.num h2,.num li,.trust .eye,.trust h2,.logos img,.say .eye,.say h2,.app>.w,.app .eye,.app h2,.app li,.app .get,.chips button,.note,.news h2,.fl button,.gridn a,.cols>div,.appbar,.hub',
+ up:'.two .eye,.two h2,.two>p,.tabs,.info>*:not(.facts),.facts li,.how .eye,.how h2,.how .lead,.swipe,.num .eye,.num h2,.num li,.trust .eye,.trust h2,.lgs,.say .eye,.say h2,.app>.w,.app .eye,.app h2,.app li,.app .get,.chips button,.note,.news h2,.fl button,.gridn a,.cols>div,.appbar,.hub',
  rt:'.pic,.arr,.cards,.more',
  zo:'.p2pbox,.aw>div,.show'};
 const STEP=90; // khoảng cách giữa các mục hiện cùng lúc (mili giây)
