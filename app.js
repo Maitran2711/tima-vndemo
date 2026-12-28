@@ -90,7 +90,7 @@ const STORY=7; // số giây hiển thị mỗi gói
   pane.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hold(true)});pane.addEventListener('focusout',()=>hold(false))}}
 
 /* ===== Nét trang trí + căn giữa sơ đồ P2P trên điện thoại ===== */
-{ // nền mục "Sàn kết nối" và "Đối tác chia sẻ": đường gấp khúc bên phải + vài đốm sáng chạy dọc. Sóng bên trái là ảnh SVG trong img/
+{ // nền mục "Sàn kết nối": đường gấp khúc hai bên + vài đốm sáng chạy dọc. Nền "Đối tác chia sẻ" là img/nen-doi-tac.svg
  const O='#F7A15C',grad=(id,x1,y1,x2,y2,st)=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st.map(([o,a])=>`<stop offset="${o}" stop-color="${O}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
  const lines=(n,id,from)=>{let r='';for(let k=0;k<n;k++){const x=1466-24.7*k,y=0.3+49.1*k;
   const p=`M${x-190} ${y}H${x-26}C${x-4} ${y} ${x+10} ${y+8} ${x+23} ${y+23}L${x+72} ${y+77}Q${x+81} ${y+87} ${x+95} ${y+87}H${x+150}C${x+188} ${y+87} ${x+212} ${y+106} ${x+227} ${y+134}L${x+318} ${y+300}`;
@@ -100,8 +100,7 @@ const STORY=7; // số giây hiển thị mỗi gói
  $('.how .fr').innerHTML=`<defs>${grad('hR',960,560,1440,800,[[0,0],[.3,.34],[.7,.6],[1,.95]])}</defs><g transform="translate(-87 354) rotate(-15)">${r}</g>`;
  let l='';for(let k=0;k<12;k++){const x=202+11.1*k,y=553.5-53.85*k,a=x-135,b=y-110; // x,y: đầu nhọn; a,b: đỉnh cong
   l+=`<path d="M${x} ${y}L${a+52} ${b+24}C${a+34} ${b+5} ${a+12} ${b-5} ${a-12} ${b+1.5}L${a-70} ${b+17}Q${a-87} ${b+22} ${a-102} ${b+13}L${a-202} ${b-52}" stroke="url(#hL)"/><path d="M${x} ${y}l-122 32" stroke="url(#hT)"/>`}
- $('.how .fl').innerHTML=`<defs>${grad('hL',-10,0,120,95,[[0,.1],[1,.62]])}${grad('hT',193,39,303,62,[[0,0],[1,.5]])}</defs>`+l;
- $('.say .fr').innerHTML=`<defs>${grad('sR',1276,0,1428,76,[[0,0],[.5,.3],[1,.95]])}</defs><g transform="translate(520 21.800) scale(.712)">${lines(13,'sR',5)}</g>`}
+ $('.how .fl').innerHTML=`<defs>${grad('hL',-10,0,120,95,[[0,.1],[1,.62]])}${grad('hT',193,39,303,62,[[0,0],[1,.5]])}</defs>`+l;}
 {const b=$('.p2pbox');b.scrollLeft=(b.scrollWidth-b.clientWidth)/2}
 
 /* ===== Con số đếm lên ===== */
