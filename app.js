@@ -139,10 +139,31 @@ const aw=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 $$('.aw>div').forEach(e=>{aw.observe(e);e.addEventListener('click',()=>{e.classList.remove('go');void e.offsetWidth;e.classList.add('go');setTimeout(()=>e.classList.remove('go'),1800)})});
 
 /* ===== Đối tác, tin tức ===== */
-const cards=$('.cards');$$('.arr button').forEach((b,i)=>b.onclick=()=>{const w=cards.firstElementChild.offsetWidth+24,max=cards.scrollWidth-cards.clientWidth-4,x=cards.scrollLeft;
- cards.scrollTo({left:i?(x>=max?0:x+w):(x<=4?max+4:x-w),behavior:'smooth'})});
+/* Đối tác: slide chạy vòng. Thêm đối tác chỉ cần thêm <figure>, số chấm tự tăng. SAY = giây mỗi lượt */
+const SAY=5;
+{const box=$('.cards'),org=$$('.cards figure'),n=org.length,cd=$('.cd');let held=false,see=false,timer,idle;
+ // nhân đôi 2 bên để kéo mãi không hết
+ org.forEach(f=>{const a=f.cloneNode(true),b=f.cloneNode(true);[a,b].forEach(x=>x.setAttribute('aria-hidden','true'));box.insertBefore(a,org[0]);box.append(b)});
+ const step=()=>org[0].offsetWidth+24,at=()=>Math.round(box.scrollLeft/step()),jump=x=>{box.style.scrollSnapType='none';box.scrollTo({left:x,behavior:'instant'});box.style.scrollSnapType=''};
+ cd.innerHTML=org.map((_,i)=>`<button type="button" aria-label="Đối tác ${i+1}"></button>`).join('');
+ const mark=()=>{const c=((at()%n)+n)%n;[...cd.children].forEach((b,i)=>{b.classList.toggle('on',i===c);b.setAttribute('aria-current',i===c)})};
+ const to=i=>box.scrollTo({left:i*step(),behavior:calm?'auto':'smooth'});
+ const home=()=>{const i=at();if(i<n)jump(box.scrollLeft+n*step());else if(i>=2*n)jump(box.scrollLeft-n*step())};
+ const auto=()=>{clearInterval(timer);if(!calm)timer=setInterval(()=>{if(see&&!held&&sx===null&&!document.hidden)to(at()+1)},SAY*1000)};
+ let sx=null,sl=0,moved=false,w=innerWidth;
+ jump(n*step());mark();auto();
+ addEventListener('resize',()=>{if(innerWidth===w)return;w=innerWidth;jump(n*step());mark()});
+ box.addEventListener('scroll',()=>{mark();clearTimeout(idle);idle=setTimeout(()=>{if(sx===null)home()},140)},{passive:true});
+ $$('.arr button').forEach((b,i)=>b.onclick=()=>{to(at()+(i?1:-1));auto()});
+ [...cd.children].forEach((b,i)=>b.onclick=()=>{to(at()-at()%n+i);auto()});
+ new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting;if(see)home()},{threshold:.4}).observe(box);
+ box.addEventListener('pointerenter',e=>held=e.pointerType==='mouse');box.addEventListener('pointerleave',()=>held=false);
+ box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;home();sx=e.clientX;sl=box.scrollLeft;moved=false});
+ addEventListener('pointermove',e=>{if(sx===null)return;const d=e.clientX-sx;if(Math.abs(d)>6){moved=true;box.classList.add('drag')}if(moved)box.scrollLeft=sl-d});
+ addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(!moved)return;const s=step(),g=Math.abs(d)<60?0:Math.max(1,Math.round(Math.abs(d)/s));to(Math.round(sl/s)+(d<0?g:-g));setTimeout(()=>box.classList.remove('drag'),500);auto()});
+ box.addEventListener('dragstart',e=>e.preventDefault())}
 /* Tin tức: lướt ngang, chấm trang như banner, tự chuyển mỗi NEWS giây */
-const NEWS=6,fs=$$('.fl button'),nw=$('.gridn'),nd=$('.nd'),art=$$('.gridn a');
+const NEWS=6,fs=$$('.fl button'),nw=$('.gridn'),nd=$('.news .nd'),art=$$('.gridn a');
 {let pages=1,cur=0,see=false,held=false,timer;
  const per=()=>+getComputedStyle(nw).getPropertyValue('--n')||1,step=()=>nw.clientWidth+24;
  const mark=()=>{const end=nw.scrollLeft>nw.scrollWidth-nw.clientWidth-4;cur=end&&nw.scrollLeft>4?pages-1:Math.min(pages-1,Math.round(nw.scrollLeft/step()));[...nd.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.setAttribute('aria-current',i===cur)})};
@@ -251,7 +272,7 @@ chips.forEach((c,i)=>c.onclick=()=>{play(i);if(show.getBoundingClientRect().top<
    Thêm/bớt mục tại đây. Kiểu: up (từ dưới lên), lf (từ trái), rt (từ phải), zo (phóng nhẹ) */
 const SHOW={
  up:'.two .eye,.two h2,.two>p,.tabs,.info>*:not(.facts),.facts li,.how .eye,.how h2,.how .lead,.swipe,.num .eye,.num h2,.num li,.trust .eye,.trust h2,.logos img,.say .eye,.say h2,.app>.w,.app .eye,.app h2,.app li,.app .get,.chips button,.note,.news h2,.fl button,.gridn a,.cols>div,.appbar,.hub',
- rt:'.pic,.arr,.cards figure,.more',
+ rt:'.pic,.arr,.cards,.more',
  zo:'.p2pbox,.aw>div,.show'};
 const STEP=90; // khoảng cách giữa các mục hiện cùng lúc (mili giây)
 if(!calm){

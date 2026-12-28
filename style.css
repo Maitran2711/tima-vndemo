@@ -309,5 +309,5 @@ section{position:relative}
 @media(max-width:700px){.ft .cols .hl{grid-column:1/-1;flex-wrap:nowrap;gap:12px}.ft .cols .hl+.hl{margin-top:-18px}.hl .so{width:auto;padding:0}.ftb .appbar{flex-wrap:wrap}.hub .s1,.hub .s2,.hub .mp{width:100%;flex:1 1 100%}.hub .mp,.dd button{font-size:16px}.hub .ad{display:block;width:100%;margin:0;font-size:14px;line-height:1.5;color:var(--mut)}}
 @media(max-width:560px){.ft .br h3{font-size:22px}}
 .cards .tm{display:flex;flex-direction:column}.cards .tm blockquote{margin-bottom:20px}.cards .tm figcaption{margin-top:auto}
-@media(min-width:921px){.say .arr{display:none}}
+.cards{cursor:grab}.cards.drag{cursor:grabbing;scroll-snap-type:none!important;-webkit-user-select:none;user-select:none}.cd{margin-top:18px}
 .ftb .appbar .d{text-wrap:balance}
