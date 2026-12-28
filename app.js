@@ -244,7 +244,24 @@ if(!calm){
   {rootMargin:'0px 0px -12% 0px'});
  for(const k in SHOW)$$(SHOW[k]).forEach(t=>{t.classList.add('rv',k+'0');seen.observe(t)});
 }
-/* Tìm cửa hàng: chọn khu vực, chọn địa chỉ, mở Google Maps */
-{const a=$('.s1'),b=$('.s2'),all=[...b.options],go=()=>{$('.hub .ad').textContent=b.value;$('.hub .mp').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.value)};
- a.onchange=()=>{b.replaceChildren(...all.filter(o=>!a.value||o.dataset.t===a.value));b.selectedIndex=0;go()};b.onchange=go;a.onchange()}
+/* Tìm cửa hàng: hai ô chọn cùng kiểu với menu, mở Google Maps */
+{const go=v=>{$('.hub .ad').textContent=v;$('.hub .mp').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v)};
+ const make=(d,done)=>{const b=$('button',d),ul=$('ul',d),all=$$('li',d);let at=null;
+  const vis=()=>all.filter(l=>!l.hidden),mark=l=>{at=l;all.forEach(x=>x.classList.toggle('at',x===l));if(l&&d.classList.contains('on')){b.setAttribute('aria-activedescendant',l.id);l.scrollIntoView({block:'nearest'})}else b.removeAttribute('aria-activedescendant')};
+  const open=o=>{d.classList.toggle('on',o);b.setAttribute('aria-expanded',o);mark(o?all.find(l=>l.getAttribute('aria-selected')==='true'):null)};
+  const pick=l=>{all.forEach(x=>x.setAttribute('aria-selected',x===l));$('span',b).textContent=l.textContent;open(false);done(l)};
+  b.onclick=()=>open(!d.classList.contains('on'));
+  all.forEach(l=>{l.onmousemove=()=>{if(at!==l)mark(l)};l.onclick=()=>{pick(l);b.focus()}});
+  ul.onmousedown=e=>e.preventDefault(); // giữ con trỏ ở nút
+  b.onblur=()=>open(false);
+  b.onkeydown=e=>{const on=d.classList.contains('on'),v=vis(),i=v.indexOf(at),k=e.key;
+   if(k==='Escape'&&on){open(false)}
+   else if(k==='ArrowDown'||k==='ArrowUp'){if(!on)open(true);else mark(v[Math.max(0,Math.min(v.length-1,i+(k==='ArrowDown'?1:-1)))])}
+   else if(on&&k==='Home')mark(v[0]);else if(on&&k==='End')mark(v[v.length-1]);
+   else if(on&&(k==='Enter'||k===' ')&&at)pick(at);else return;
+   e.preventDefault()};
+  return{all,pick}};
+ const s2=make($('.s2'),l=>go(l.dataset.v));
+ make($('.s1'),a=>{const t=a.dataset.t;s2.all.forEach(l=>l.hidden=!!t&&l.dataset.t!==t);s2.pick(s2.all.find(l=>!l.hidden))});
+ go(s2.all[0].dataset.v)}
 }
