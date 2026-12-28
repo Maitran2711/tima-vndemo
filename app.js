@@ -39,7 +39,7 @@ $$('a[href="#cookie"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefau
 {const c=ckRead();if(c)ckTell(c);else setTimeout(ckShow,900)}
 
 /* ===== Hero: 3 thông điệp ===== */
-const sl=$$('.slides>div'),dt=$$('.dots button');let hs=0,ht;
+const sl=$$('.slides>div'),dt=$$('.hero .dots button');let hs=0,ht;
 const arts=$$('.art'),ART=[0,1,1]; // slide 3 tạm dùng chung hình với slide 2
 const hero=i=>{hs=i;arts.forEach((s,k)=>s.classList.toggle('on',k===ART[i]));sl.forEach((s,k)=>s.classList.toggle('on',k===i));dt.forEach((s,k)=>s.classList.toggle('on',k===i));clearInterval(ht);if(!calm)ht=setInterval(()=>hero((hs+1)%3),6500)};
 dt.forEach((d,i)=>d.onclick=()=>hero(i));hero(0);
@@ -123,7 +123,26 @@ $$('.aw>div').forEach(e=>{aw.observe(e);e.addEventListener('click',()=>{e.classL
 /* ===== Đối tác, tin tức ===== */
 const cards=$('.cards');$$('.arr button').forEach((b,i)=>b.onclick=()=>{const w=cards.firstElementChild.offsetWidth+24,max=cards.scrollWidth-cards.clientWidth-4,x=cards.scrollLeft;
  cards.scrollTo({left:i?(x>=max?0:x+w):(x<=4?max+4:x-w),behavior:'smooth'})});
-const fs=$$('.fl button');fs.forEach(b=>b.onclick=()=>{fs.forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.gridn a').forEach(a=>{a.hidden=b.dataset.f&&a.dataset.c!==b.dataset.f})});
+/* Tin tức: lướt ngang, chấm trang như banner, tự chuyển mỗi NEWS giây */
+const NEWS=6,fs=$$('.fl button'),nw=$('.gridn'),nd=$('.nd'),art=$$('.gridn a');
+{let pages=1,cur=0,see=false,held=false,timer;
+ const per=()=>+getComputedStyle(nw).getPropertyValue('--n')||1,step=()=>nw.clientWidth+24;
+ const mark=()=>{const end=nw.scrollLeft>nw.scrollWidth-nw.clientWidth-4;cur=end&&nw.scrollLeft>4?pages-1:Math.min(pages-1,Math.round(nw.scrollLeft/step()));[...nd.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.setAttribute('aria-current',i===cur)})};
+ const to=i=>nw.scrollTo({left:i*step(),behavior:calm?'auto':'smooth'});
+ const auto=()=>{clearInterval(timer);if(!calm)timer=setInterval(()=>{if(see&&!held&&!document.hidden&&pages>1)to((cur+1)%pages)},NEWS*1000)};
+ const build=()=>{pages=Math.ceil(art.filter(a=>!a.hidden).length/per());nd.innerHTML=pages<2?'':Array.from({length:pages},(_,i)=>`<button type="button" aria-label="Trang tin ${i+1}"></button>`).join('');[...nd.children].forEach((b,i)=>b.onclick=()=>{to(i);auto()});mark()};
+ let pw=0;addEventListener('resize',()=>{if(per()!==pw){pw=per();build()}else mark()});pw=per();build();auto();
+ nw.addEventListener('scroll',mark,{passive:true});
+ new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting},{threshold:.4}).observe(nw);
+ nw.addEventListener('pointerenter',()=>held=true);nw.addEventListener('pointerleave',()=>held=false);
+ nw.addEventListener('focusin',()=>held=true);nw.addEventListener('focusout',()=>held=false);
+ // kéo bằng chuột
+ let sx=null,sl=0,moved=false;
+ nw.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;sx=e.clientX;sl=nw.scrollLeft;moved=false});
+ addEventListener('pointermove',e=>{if(sx===null)return;const d=e.clientX-sx;if(Math.abs(d)>6){moved=true;nw.classList.add('drag')}if(moved)nw.scrollLeft=sl-d});
+ addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(!moved)return;const p=Math.round(sl/step())+(d<-60?1:d>60?-1:0);to(Math.max(0,Math.min(pages-1,p)));setTimeout(()=>nw.classList.remove('drag'),450)});
+ nw.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+ fs.forEach(b=>b.onclick=()=>{fs.forEach(x=>x.setAttribute('aria-pressed',x===b));art.forEach(a=>a.hidden=!!b.dataset.f&&a.dataset.c!==b.dataset.f);nw.scrollLeft=0;build();auto()})}
 
 /* =====================================================================
    ĐIỆN THOẠI: 4 kịch bản, chấm tròn chạm màn hình
