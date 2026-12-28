@@ -63,8 +63,10 @@ section{position:relative}
 @keyframes tk{from{transform:translateX(235px);opacity:0}30%{opacity:1}}@keyframes tkf{50%{transform:translateX(-9px)}}
 .hero .w{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .slides{display:grid;width:min(680px,60%)}
-.slides>div{grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(-24px);transition:opacity .5s,transform .6s,visibility .5s}
-.slides>.on{opacity:1;visibility:visible;transform:none}
+.slides>div{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .18s,translate .5s cubic-bezier(.2,.8,.2,1),visibility .2s}
+.slides>.on{opacity:1;visibility:visible;transition:opacity .45s .14s,translate .65s .1s cubic-bezier(.2,.8,.2,1),visibility 0s .1s}
+.hero{cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}.hero.drag,.hero.drag *{cursor:grabbing}.hero.drag .slides>.on{transition:none}
+.art>svg,.art>.ph,.art>.ppl,.art>.lim,.art>.got{translate:var(--ax,0);transition:translate .6s cubic-bezier(.2,.8,.2,1)}.hero.drag .art>*{transition:none}
 .hero h1,.hero .h1{font-size:clamp(33px,3.75vw,54px);line-height:1.2;font-weight:700;letter-spacing:-.02em}
 .slides p{font-size:18px;color:#5b5552;margin:14px 0 26px;max-width:550px}
 .slides p.eye{font-size:14.5px;color:var(--mut);margin:0 0 12px}

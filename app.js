@@ -41,8 +41,26 @@ $$('a[href="#cookie"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefau
 /* ===== Hero: 3 thông điệp ===== */
 const sl=$$('.slides>div'),dt=$$('.hero .dots button');let hs=0,ht;
 const arts=$$('.art'),ART=[0,1,1]; // slide 3 tạm dùng chung hình với slide 2
-const hero=i=>{hs=i;arts.forEach((s,k)=>s.classList.toggle('on',k===ART[i]));sl.forEach((s,k)=>s.classList.toggle('on',k===i));dt.forEach((s,k)=>s.classList.toggle('on',k===i));clearInterval(ht);if(!calm)ht=setInterval(()=>hero((hs+1)%3),6500)};
+const hero=(i,dir=i>hs?1:-1,dx=0)=>{const old=sl[hs],now=sl[i];
+ if(i!==hs){ // slide cũ trôi tiếp theo hướng kéo, slide mới đi vào từ phía ngược lại
+  sl.forEach(s=>{if(s!==old)s.style.cssText=''});
+  old.style.translate=dx-dir*70+'px';old.style.opacity='';setTimeout(()=>{if(!old.classList.contains('on'))old.style.cssText=''},650);
+  now.style.cssText='transition:none;translate:'+dir*70+'px';now.offsetWidth;now.style.cssText=''}
+ hs=i;arts.forEach((s,k)=>s.classList.toggle('on',k===ART[i]));sl.forEach((s,k)=>s.classList.toggle('on',k===i));dt.forEach((s,k)=>s.classList.toggle('on',k===i));clearInterval(ht);if(!calm)ht=setInterval(()=>hero((hs+1)%3,1),6500)};
 dt.forEach((d,i)=>d.onclick=()=>hero(i));hero(0);
+/* Kéo banner bằng chuột hoặc vuốt để đổi slide */
+{const h=$('.hero');let id=null,x0=0,y0=0,dx=0,go=false,t0=0;
+ const follow=x=>{sl[hs].style.translate=x+'px';sl[hs].style.opacity=1-Math.min(.75,Math.abs(x)/600);h.style.setProperty('--ax',Math.max(-46,Math.min(46,x*.14))+'px')};
+ h.addEventListener('pointerdown',e=>{go=false;if(e.button||!e.isPrimary||e.target.closest('.dots'))return;id=e.pointerId;x0=e.clientX;y0=e.clientY;dx=0;t0=e.timeStamp});
+ addEventListener('pointermove',e=>{if(e.pointerId!==id)return;dx=e.clientX-x0;
+  if(!go){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-y0))return;go=true;clearInterval(ht);h.classList.add('drag')}
+  follow(dx)});
+ const end=e=>{if(e.pointerId!==id)return;id=null;if(!go)return;h.classList.remove('drag');h.style.removeProperty('--ax');
+  const fast=Math.abs(dx)>30&&Math.abs(dx)/(e.timeStamp-t0)>.5,ok=e.type==='pointerup'&&(Math.abs(dx)>80||fast);
+  if(ok){const d=dx<0?1:-1;hero((hs+d+3)%3,d,dx)}else{sl[hs].style.cssText='';hero(hs)}};
+ addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ h.addEventListener('dragstart',e=>e.preventDefault());
+ h.addEventListener('click',e=>{if(go){e.preventDefault();e.stopPropagation();go=false}},true)}
 
 /* ===== 5 gói vay: sửa nội dung tại đây ===== */
 const PROD=[ // thứ tự ở đây trùng thứ tự tab. l: nhãn dưới 3 số liệu. k: kiểu thẻ trên ảnh (tb = thông báo giải ngân, gon = chỉ có số tiền)
