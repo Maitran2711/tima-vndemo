@@ -120,11 +120,11 @@ section{position:relative}
 .how{background:#FFF3EA;padding:84px 0 70px;text-align:center;overflow:hidden}
 .how .glow{position:absolute;left:50%;top:50%;width:min(1010px,150vw);height:min(640px,86%);transform:translate(-53%,-50%) rotate(11deg);background:radial-gradient(closest-side,#fffdfc 58%,#fffdfc00)}
 .how .w{position:relative}.how p.lead{font-size:18px;max-width:720px;margin:12px auto 26px;color:var(--tx)}
-.how>svg,.say>.fl{position:absolute;pointer-events:none;max-width:none}.how .fl{left:0;top:0;width:320px;height:600px}.say .fl{left:0;top:0;width:max(1440px,100%)}.say .w{position:relative}.how .fr{right:0;top:0;height:100%;width:auto}
+.how>svg,.say>.fl{position:absolute;pointer-events:none;max-width:none}.how .fl{left:0;top:0;height:100%;width:auto;-webkit-mask:linear-gradient(90deg,#000 15%,#0000 96%);mask:linear-gradient(90deg,#000 15%,#0000 96%)}.say .fl{left:0;top:-60px;width:max(1440px,100%)}.say .w{position:relative}.how .fr{right:0;top:0;height:100%;width:auto}
 /* độ đậm của nét nền: --net càng nhỏ càng nhạt */
-.say{--net:.6}.how{--net:.6}.how .flow,.say .fl{opacity:var(--net)}
+.say{--net:.36}.how{--net:.6}.how .flow,.say .fl{opacity:var(--net)}
 .flow .run{stroke:#F58A4B;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:46 1400;stroke-dashoffset:46;animation:dash 7s linear infinite}@keyframes dash{to{stroke-dashoffset:-760}}
-@media(max-width:900px){.say{--net:.42}.how{--net:.42}.how .fl{width:190px;height:356px}.say .fl{width:900px}.how .fr{height:70%;top:auto;bottom:0}}
+@media(max-width:900px){.say{--net:.28}.how{--net:.42}.how .fl{height:70%}.say .fl{width:900px;top:-36px}.how .fr{height:70%;top:auto;bottom:0}}
 .p2pbox{max-width:1090px;margin:auto;scrollbar-width:none}.swipe{display:none}
 
 /* CON SỐ, ĐỐI TÁC, GIẢI THƯỞNG */
