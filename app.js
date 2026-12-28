@@ -5,7 +5,7 @@ const vnd=n=>Math.round(n).toLocaleString('en-US');
 
 /* ===== Menu, thông báo liên kết chưa gắn ===== */
 const nav=$('.nav'),burger=$('.burger');
-const menu=v=>{nav.classList.toggle('on',v);burger.setAttribute('aria-expanded',v)};
+const menu=v=>{nav.classList.toggle('on',v);$('.head').classList.toggle('open',v);burger.setAttribute('aria-expanded',v)};
 burger.onclick=()=>menu(!nav.classList.contains('on'));
 let tt;const toast=m=>{const t=$('.toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
 document.addEventListener('click',e=>{
@@ -14,6 +14,10 @@ document.addEventListener('click',e=>{
  if(h==='#'){e.preventDefault();toast('Bản demo: liên kết này chưa được gắn.');return}
  const g=/^#goi-(\d)$/.exec(h);if(g){e.preventDefault();pick(g[1]-1);$('#san-pham').scrollIntoView()}
 });
+
+/* ===== Header trong suốt trên banner, thành nền trắng khi cuộn ===== */
+const headEl=$('.head'),solid=()=>headEl.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',solid,{passive:true});solid();
 
 /* ===== Về đầu trang (hiện khi gần cuối trang) + nút liên hệ ===== */
 const totop=$('.totop');
@@ -40,7 +44,7 @@ $$('a[href="#cookie"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefau
 
 /* ===== Hero: 3 thông điệp ===== */
 const sl=$$('.slides>div'),dt=$$('.hero .dots button');let hs=0,ht;
-const arts=$$('.art'),ART=[0,1,1]; // slide 3 tạm dùng chung hình với slide 2
+const arts=$$('.art'),ART=[0,1,2];
 const hero=(i,dir=i>hs?1:-1,dx=0)=>{const old=sl[hs],now=sl[i];
  if(i!==hs){ // slide cũ trôi tiếp theo hướng kéo, slide mới đi vào từ phía ngược lại
   sl.forEach(s=>{if(s!==old)s.style.cssText=''});
@@ -74,70 +78,40 @@ const PROD=[ // thứ tự ở đây trùng thứ tự tab. l: nhãn dưới 3 s
   c:['Hạn mức vay Mua xe ô tô','2,000,000,000đ','Thời hạn lên tới 36 tháng','Giải ngân trong ngày','Đăng ký vay mua xe'],bg:'<img class="full" src="img/p-mua-oto.webp" alt="Gia đình nhận chìa khoá ô tô từ tư vấn viên Tima">',fg:''},
  {tag:'Vay qua Đăng ký xe máy',h:'Xe vẫn chạy, vốn sẵn sàng<br>Vay đến 50 triệu đồng',f:['Đến 50 Triệu','Đến 36 tháng','2 giờ'],l:'Giải ngân trong ngày',p:'Tận dụng đăng ký xe máy để tiếp cận nguồn vốn phục vụ chi tiêu, sinh hoạt và những nhu cầu tài chính phát sinh. Đăng ký thuận tiện, vẫn sử dụng xe đi lại.',
   k:'gon',c:['Vay qua Đăng ký Xe máy','50,000,000đ'],bg:'<img class="full" src="img/p-xe-may.webp" alt="Hai khách hàng đi xe máy cầm giấy đăng ký xe">',fg:''}];
-const IC=['<circle cx="29" cy="30" r="13" fill="#F4743F"/><circle cx="18" cy="18" r="16" fill="#FBC4AC" stroke="#fff" stroke-width="2.500"/><path d="M22.500 14.500c-.6-1.700-2.300-2.400-4.500-2.400-2.500 0-4.300 1-4.300 3 0 4.300 9 1.800 9 6.200 0 2-2 3.100-4.600 3.100-2.500 0-4.300-1-4.800-2.900M18 9.500v17.500" stroke="#F05A2B" stroke-width="2.600" fill="none" stroke-linecap="round"/>',
- '<path d="M5 17h34v17a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6z" fill="#FBC4AC"/><path d="M5 14v-1a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v1z" fill="#F05A2B"/><path d="M14 3v7M30 3v7" stroke="#F05A2B" stroke-width="3" stroke-linecap="round"/><g fill="#F05A2B"><circle cx="15" cy="25" r="2"/><circle cx="22" cy="25" r="2"/><circle cx="29" cy="25" r="2"/><circle cx="15" cy="32" r="2"/><circle cx="22" cy="32" r="2"/><circle cx="29" cy="32" r="2"/></g>',
- '<rect x="8" y="8" width="28" height="28" rx="5" fill="#FBC4AC"/><rect x="8" y="8" width="28" height="28" rx="5" fill="#FBC4AC" transform="rotate(45 22 22)"/><path d="M28 16L16 28" stroke="#F05A2B" stroke-width="2.800" stroke-linecap="round"/><circle cx="16.500" cy="17" r="2.400" fill="#F05A2B"/><circle cx="27.500" cy="27" r="2.400" fill="#F05A2B"/>',
- '<circle cx="21" cy="24" r="16.500" fill="#FBC4AC"/><path d="M25.500 20.500c-.6-1.700-2.300-2.400-4.500-2.400-2.500 0-4.300 1-4.300 3 0 4.300 9 1.800 9 6.200 0 2-2 3.100-4.600 3.100-2.500 0-4.300-1-4.800-2.900M21 15.500v17.500" stroke="#F05A2B" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M41 3l-8 8M33 4.500V11h6.500" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 3l-8 8M33 4.500V11h6.500" stroke="#F05A2B" stroke-width="2.800" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'];
-const CARD=['<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M2 8h16M5.500 13h3"/></svg>','<svg viewBox="0 0 20 20"><path d="M4 3h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-5l-4 3v-3H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#F7A585"/><circle cx="16" cy="4" r="3.200" fill="#F05A2B"/></svg>'];
-const LB=['Hạn mức tối đa','Thời hạn vay','Lãi suất tham khảo'],pane=$('#pane'),tabs=$$('.tabs button');
-const html=d=>`<div class="info"><span class="tag">${d.tag}</span><h3>${d.h}</h3><ul class="facts">${d.f.map((x,k)=>`<li><svg viewBox="0 0 44 44" aria-hidden="true">${IC[k===2&&d.l?3:k]}</svg><b>${x}</b><span>${k===2&&d.l||LB[k]}</span></li>`).join('')}</ul><p>${d.p}</p><div class="acts"><a class="btn" href="#ung-dung">Đăng ký vay <i>→</i></a><a class="btn line" href="#cach-hoat-dong">Tìm hiểu thêm <i>→</i></a></div></div><div class="pic">${d.bg}<div class="lim ${d.k||''}" aria-hidden="true"><small>${d.k==='tb'?CARD[1]:CARD[0]}${d.c[0]}</small><b>${d.c[1]}</b>${d.c[2]?`<div><span>${d.c[2]}</span><span>${d.c[3]}</span></div>`:''}${d.c[4]?`<em>${d.c[4]} &nbsp;→</em>`:''}</div>${d.fg}</div>`;
-const pick=(i,anim=true)=>{const d=PROD[i];
- tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
+const LB=['Hạn mức tối đa','Thời hạn vay','Lãi suất tham khảo'],pane=$('#pane'),stack=$('.stack'),tabs=$$('.tabs button'),pd=$('.pd');
+const ARR='<svg class="ar" width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h21M16 1l6 6-6 6"/></svg>';
+const html=d=>`<div class="info"><span class="tag">${d.tag}</span><h3>${d.h}</h3><ul class="facts">${d.f.map((x,k)=>`<li><b>${x}</b><span>${k===2&&d.l||LB[k]}</span></li>`).join('')}</ul><p>${d.p}</p><div class="acts"><a class="btn line" href="#ung-dung">Đăng ký vay</a><a class="lk" href="#cach-hoat-dong">Tìm hiểu thêm ${ARR}</a></div></div>`;
+stack.innerHTML=PROD.map((d,i)=>`<button type="button" class="pic" tabindex="-1" aria-hidden="true" data-i="${i}">${d.bg}<span class="lim ${d.k||''}"><small>${d.c[0]}</small><b>${d.c[1]}</b></span></button>`).join('');
+pd.innerHTML=PROD.map((_,i)=>`<button type="button" aria-label="Gói vay ${i+1}"></button>`).join('');
+const pics=$$('.pic',stack),pds=[...pd.children];let cur=0,pt;const STORY=7; // số giây hiển thị mỗi gói
+const pick=(i,anim=true)=>{cur=i;
+ tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});pds.forEach((b,k)=>b.classList.toggle('on',k===i));
  const bar=tabs[0].parentNode;bar.scrollTo({left:tabs[i].offsetLeft-bar.offsetLeft-40,behavior:'smooth'});
- pane.setAttribute('aria-labelledby','tab-'+(i+1));pane.classList.remove('swap');void pane.offsetWidth;
- pane.innerHTML=html(d);
- if(anim)pane.classList.add('swap')};
+ pics.forEach((p,k)=>p.dataset.p=(k-i+5)%5); // 0 = thẻ đang xem, 1 và 2 = thẻ chờ bên phải
+ pane.setAttribute('aria-labelledby','tab-'+(i+1));pane.classList.remove('swap');void pane.offsetWidth;pane.innerHTML=html(PROD[i]);
+ if(anim)pane.classList.add('swap');clearTimeout(pt);if(!calm)pt=setTimeout(next,STORY*1000)};
+/* tự chuyển gói; tạm dừng khi rê chuột, dùng bàn phím hoặc khi mục khuất màn hình */
+let see=false,hold=false;const deck=$('.deck'),next=()=>see&&!hold&&!document.hidden?pick((cur+1)%5):pt=setTimeout(next,1500);
+new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting},{threshold:.35}).observe(deck);
+deck.addEventListener('pointerenter',e=>hold=e.pointerType==='mouse');deck.addEventListener('pointerleave',()=>hold=false);
+deck.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hold=true});deck.addEventListener('focusout',()=>hold=false);
 tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){const n=(i+k+5)%5;pick(n);tabs[n].focus({preventScroll:true})}}});
+pics.forEach((p,i)=>p.onclick=()=>pick(i));pds.forEach((b,i)=>b.onclick=()=>pick(i));
+$('.deck .pv').onclick=()=>pick((cur+4)%5);$('.deck .nx').onclick=()=>pick((cur+1)%5);
+{let x0=null;deck.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});deck.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>60)pick((cur+(d<0?1:4))%5)})}
 {const g=/^#goi-(\d)$/.exec(location.hash);pick(g&&PROD[g[1]-1]?g[1]-1:0,false)}
+{ // giữ chiều cao chung cho 5 gói để trang không bị nhảy
+ let w0=0;const level=()=>{if(pane.clientWidth===w0)return;w0=pane.clientWidth;const t=document.createElement('div');t.className='pane';t.style.cssText=`position:absolute;visibility:hidden;pointer-events:none;width:${w0}px;min-height:0`;pane.after(t);let h=0;
+  for(const d of PROD){t.innerHTML=html(d);h=Math.max(h,t.firstChild.offsetHeight)}t.remove();pane.style.setProperty('--ih',h+'px')};
+ document.fonts.ready.then(()=>{w0=0;level()});addEventListener('resize',level)}
 
-/* ===== Tự chuyển gói kiểu story: chạy hết 1 thanh thì sang gói tiếp theo ===== */
-const STORY=7; // số giây hiển thị mỗi gói
-{const box=$('.prod'),hold=v=>box.classList.toggle('hold',v);
- // giữ chiều cao chung cho 5 gói để trang không bị nhảy khi tự chuyển
- let w0=0;const level=()=>{if(pane.clientWidth===w0)return;w0=pane.clientWidth;const t=document.createElement('div');t.className='pane';t.style.cssText=`position:absolute;visibility:hidden;pointer-events:none;width:${w0}px;min-height:0;align-items:start`;pane.after(t);let h=0;
-  for(const d of PROD){t.innerHTML=html(d).replace(/<img[^>]*>/g,'');h=Math.max(h,t.firstChild.offsetHeight)}t.remove();pane.style.setProperty('--ih',h+'px')};
- document.fonts.ready.then(()=>{w0=0;level()});addEventListener('resize',level);
- if(!calm){box.classList.add('auto');box.style.setProperty('--story',STORY+'s');let ready=false;
-  new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;box.classList.toggle('run',v); // chỉ chạy khi đang nhìn thấy
-   if(v&&!ready){ready=true;PROD.forEach(d=>{for(const m of (d.bg+d.fg).matchAll(/src="([^"]+)"/g))new Image().src=m[1]})}},{threshold:.3}).observe(pane);
-  tabs.forEach((t,i)=>t.addEventListener('animationend',e=>{if(e.animationName==='story')pick((i+1)%PROD.length)}));
-  // tạm dừng khi khách rê chuột đọc nội dung, dùng bàn phím hoặc giữ tay trên màn hình
-  pane.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')hold(!!e.target.closest('.info'))});
-  pane.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')hold(true)});
-  for(const n of['pointerup','pointercancel','pointerleave'])pane.addEventListener(n,e=>{if(n==='pointerleave'||e.pointerType!=='mouse')hold(false)});
-  pane.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hold(true)});pane.addEventListener('focusout',()=>hold(false))}}
-
-/* ===== Nét trang trí + căn giữa sơ đồ P2P trên điện thoại ===== */
-{ // nền mục "Sàn kết nối": đường gấp khúc hai bên + vài đốm sáng chạy dọc. Nền "Đối tác chia sẻ" là img/nen-doi-tac.svg
- const O='#F7A15C',grad=(id,x1,y1,x2,y2,st)=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st.map(([o,a])=>`<stop offset="${o}" stop-color="${O}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
- const lines=(n,id,from)=>{let r='';for(let k=0;k<n;k++){const x=1466-24.7*k,y=0.3+49.1*k;
-  const p=`M${x-190} ${y}H${x-26}C${x-4} ${y} ${x+10} ${y+8} ${x+23} ${y+23}L${x+72} ${y+77}Q${x+81} ${y+87} ${x+95} ${y+87}H${x+150}C${x+188} ${y+87} ${x+212} ${y+106} ${x+227} ${y+134}L${x+318} ${y+300}`;
-  r+=`<path d="${p}" stroke="url(#${id})"/>`;if(from<99&&[3,5,12,14].includes(k))r+=`<path class="run" style="animation-delay:${-(k*1.7%7).toFixed(1)}s" d="${p.replace(/^M\S+/,'M'+(x-60))}"/>`}return r};
- let r=lines(15,'hR',4),f='';
- for(let k=0;k<6;k++){const x=1350+24.5*k,y=770.5-49.2*k;f+=`<path d="M1440 ${y}H${x}Q${x-16} ${y} ${x-28} ${y+13}L${x-90} ${y+82}" stroke="${O}" stroke-opacity="${(.26-k*.035).toFixed(2)}"/>`}
- $('.how .fr').innerHTML=`<defs>${grad('hR',960,560,1440,800,[[0,0],[.3,.34],[.7,.6],[1,.95]])}</defs><g transform="translate(-87 354) rotate(-15)">${r+f}</g>`;
- // bên trái: cùng họ nét với bên phải, dời sang trái, mờ dần về giữa (mask trong style.css)
- $('.how .fl').innerHTML=`<defs>${grad('hL',0,0,1,0,[[0,.6],[1,.6]])}</defs><g transform="translate(-1305.500 354) rotate(-15)">${lines(15,'hL',99)+f}</g>`;}
+/* ===== Căn giữa sơ đồ P2P trên điện thoại ===== */
 {const b=$('.p2pbox');b.scrollLeft=(b.scrollWidth-b.clientWidth)/2}
 
 /* ===== Con số đếm lên ===== */
 const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);if(calm)return;
  const b=e.target,n=+b.dataset.n,t0=performance.now();const go=t=>{const p=Math.min(1,(t-t0)/1600);b.textContent=vnd(n*(1-(1-p)**3))+b.dataset.s;if(p<1)requestAnimationFrame(go)};requestAnimationFrame(go)}),{threshold:.6});
 $$('.num b').forEach(b=>cnt.observe(b));
-const ns=$$('.num li');ns.forEach(l=>l.onpointerenter=()=>ns.forEach(x=>x.classList.toggle('on',x===l)));
-
-/* ===== Vòng nguyệt quế: 2 nhánh, 20 lá mỗi nhánh ===== */
-$$('.aw svg').forEach((v,q)=>{let o=`<defs><linearGradient id="lg${q}" gradientUnits="userSpaceOnUse" x1="-140" x2="140" y1="0" y2="0"><stop stop-color="#EE5528"/><stop offset="1" stop-color="#FF9259"/></linearGradient></defs>`;
- for(const s of[-1,1]){o+=`<g class="br ${s<0?'bl':'bR'}">`;
-  for(let i=0;i<10;i++){const a=(20+i*9.7)*Math.PI/180;
-   for(const k of[1,-1]){const R=126+k*8,x=s*R*Math.sin(a),y=-125+R*Math.cos(a);
-    const dir=Math.atan2(-Math.sin(a),s*Math.cos(a))*180/Math.PI+s*k*24;
-    o+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${dir.toFixed(1)})"><path class="lf" style="--i:${i};--r:${s*k*20}deg" d="M0 0C3-8 12-9 19-1C13 5 5 6 0 0z" fill="${s<0?(i>4?'#EE5528':'#F2662F'):(i>4?'#FF8A50':'#FA7E45')}"/></g>`}}
-  o+='</g>'}
- v.innerHTML=o+'<circle class="dot" r="8.500" fill="#F4743F"/>'});
-const aw=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;aw.unobserve(e.target);const i=$$('.aw>div').indexOf(e.target);setTimeout(()=>{e.target.classList.add('go');setTimeout(()=>e.target.classList.remove('go'),1700)},i*260)}),{threshold:.7});
-$$('.aw>div').forEach(e=>{aw.observe(e);e.addEventListener('click',()=>{e.classList.remove('go');void e.offsetWidth;e.classList.add('go');setTimeout(()=>e.classList.remove('go'),1800)})});
-
 /* ===== Đối tác, tin tức ===== */
 /* Đối tác: slide chạy vòng. Thêm đối tác chỉ cần thêm <figure>, số chấm tự tăng. SAY = giây mỗi lượt */
 const SAY=5;
@@ -154,7 +128,7 @@ const SAY=5;
  jump(n*step());mark();auto();
  addEventListener('resize',()=>{if(innerWidth===w)return;w=innerWidth;jump(n*step());mark()});
  box.addEventListener('scroll',()=>{mark();clearTimeout(idle);idle=setTimeout(()=>{if(sx===null)home()},140)},{passive:true});
- $$('.arr button').forEach((b,i)=>b.onclick=()=>{to(at()+(i?1:-1));auto()});
+ $$('.sayw .nv').forEach((b,i)=>b.onclick=()=>{to(at()+(i?1:-1));auto()});
  [...cd.children].forEach((b,i)=>b.onclick=()=>{to(at()-at()%n+i);auto()});
  new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting;if(see)home()},{threshold:.4}).observe(box);
  box.addEventListener('pointerenter',e=>held=e.pointerType==='mouse');box.addEventListener('pointerleave',()=>held=false);
@@ -162,27 +136,6 @@ const SAY=5;
  addEventListener('pointermove',e=>{if(sx===null)return;const d=e.clientX-sx;if(Math.abs(d)>6){moved=true;box.classList.add('drag')}if(moved)box.scrollLeft=sl-d});
  addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(!moved)return;const s=step(),g=Math.abs(d)<60?0:Math.max(1,Math.round(Math.abs(d)/s));to(Math.round(sl/s)+(d<0?g:-g));setTimeout(()=>box.classList.remove('drag'),500);auto()});
  box.addEventListener('dragstart',e=>e.preventDefault())}
-/* Tin tức: lướt ngang, chấm trang như banner, tự chuyển mỗi NEWS giây */
-const NEWS=6,fs=$$('.fl button'),nw=$('.gridn'),nd=$('.news .nd'),art=$$('.gridn a');
-{let pages=1,cur=0,see=false,held=false,timer;
- const per=()=>+getComputedStyle(nw).getPropertyValue('--n')||1,step=()=>nw.clientWidth+24;
- const mark=()=>{const end=nw.scrollLeft>nw.scrollWidth-nw.clientWidth-4;cur=end&&nw.scrollLeft>4?pages-1:Math.min(pages-1,Math.round(nw.scrollLeft/step()));[...nd.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.setAttribute('aria-current',i===cur)})};
- const to=i=>nw.scrollTo({left:i*step(),behavior:calm?'auto':'smooth'});
- const auto=()=>{clearInterval(timer);if(!calm)timer=setInterval(()=>{if(see&&!held&&!document.hidden&&pages>1)to((cur+1)%pages)},NEWS*1000)};
- const build=()=>{pages=Math.ceil(art.filter(a=>!a.hidden).length/per());nd.innerHTML=pages<2?'':Array.from({length:pages},(_,i)=>`<button type="button" aria-label="Trang tin ${i+1}"></button>`).join('');[...nd.children].forEach((b,i)=>b.onclick=()=>{to(i);auto()});mark()};
- let pw=0;addEventListener('resize',()=>{if(per()!==pw){pw=per();build()}else mark()});pw=per();build();auto();
- nw.addEventListener('scroll',mark,{passive:true});
- new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting},{threshold:.4}).observe(nw);
- nw.addEventListener('pointerenter',()=>held=true);nw.addEventListener('pointerleave',()=>held=false);
- nw.addEventListener('focusin',()=>held=true);nw.addEventListener('focusout',()=>held=false);
- // kéo bằng chuột
- let sx=null,sl=0,moved=false;
- nw.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;sx=e.clientX;sl=nw.scrollLeft;moved=false});
- addEventListener('pointermove',e=>{if(sx===null)return;const d=e.clientX-sx;if(Math.abs(d)>6){moved=true;nw.classList.add('drag')}if(moved)nw.scrollLeft=sl-d});
- addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(!moved)return;const p=Math.round(sl/step())+(d<-60?1:d>60?-1:0);to(Math.max(0,Math.min(pages-1,p)));setTimeout(()=>nw.classList.remove('drag'),450)});
- nw.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
- fs.forEach(b=>b.onclick=()=>{fs.forEach(x=>x.setAttribute('aria-pressed',x===b));art.forEach(a=>a.hidden=!!b.dataset.f&&a.dataset.c!==b.dataset.f);nw.scrollLeft=0;build();auto()})}
-
 /* =====================================================================
    ĐIỆN THOẠI: 4 kịch bản, chấm tròn chạm màn hình
    ===================================================================== */
@@ -226,7 +179,7 @@ const player=id=>{ // mọi bước chờ đều dừng khi cuộn khỏi màn h
  const wait=ms=>new Promise((ok,no)=>{let left=ms,l=performance.now();const f=t=>{if(id!==run)return no(STOP);if(vis&&!document.hidden)left-=Math.min(100,t-l);l=t;left<=0?ok():requestAnimationFrame(f)};requestAnimationFrame(f)});
  const go=n=>$$('.s',vp).forEach(s=>s.classList.toggle('on',s.dataset.s===n));
  // chạm vào phần tử hoặc toạ độ [x, y] trên màn hình
- const tap=async(el,ms=720)=>{let x,y;if(Array.isArray(el))[x,y]=el;else{const v=vp.getBoundingClientRect(),k=v.width/375,r=el.getBoundingClientRect();x=(r.left+r.width/2-v.left)/k;y=(r.top+r.height/2-v.top)/k}
+ const tap=async(el,ms=720)=>{let x,y;if(Array.isArray(el))[x,y]=el;else{x=el.offsetWidth/2;y=el.offsetHeight/2;for(let n=el;n&&n!==vp;n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}}
   const p=`translate(${x}px,${y}px)`;fin.style.transitionDuration=ms+'ms,300ms';
   fin.classList.add('on');fin.style.transform=p;await wait(ms);fin.style.transform=p+' scale(.78)';fin.classList.add('tap');await wait(Math.min(240,ms));fin.style.transform=p;await wait(Math.min(150,ms/2));fin.classList.remove('tap')};
  const type=async(el,t)=>{const s=$('span',el);el.classList.add('on');for(let i=1;i<=t.length;i++){s.textContent=t.slice(0,i);await wait(38)}el.classList.remove('on')};
@@ -271,9 +224,8 @@ chips.forEach((c,i)=>c.onclick=()=>{play(i);if(show.getBoundingClientRect().top<
 /* ===== Hiện dần: cuộn đến đâu, từng mục hiện đến đó =====
    Thêm/bớt mục tại đây. Kiểu: up (từ dưới lên), lf (từ trái), rt (từ phải), zo (phóng nhẹ) */
 const SHOW={
- up:'.two .eye,.two h2,.two>p,.tabs,.info>*:not(.facts),.facts li,.how .eye,.how h2,.how .lead,.swipe,.num .eye,.num h2,.num li,.trust .eye,.trust h2,.lgs,.say .eye,.say h2,.app>.w,.app .eye,.app h2,.app li,.app .get,.chips button,.note,.news h2,.fl button,.gridn a,.cols>div,.appbar,.hub',
- rt:'.pic,.arr,.cards,.more',
- zo:'.p2pbox,.aw>div,.show'};
+ up:'main h2,.lead,.tabs,.p2pbox,.num li,.lgs,.cards,.ntop>*,.txt ul,.txt .get,.mbox,.hub .w,.ftop,.cols>div',
+ zo:'.scene,.deck'};
 const STEP=90; // khoảng cách giữa các mục hiện cùng lúc (mili giây)
 if(!calm){
  const seen=new IntersectionObserver(es=>{let n=0;
