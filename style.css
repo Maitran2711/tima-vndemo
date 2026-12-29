@@ -411,3 +411,5 @@ section.prod,section.how,section.net,section.awd,section.say2,section.app{paddin
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
 /* nút Đăng ký vay: tạm chưa trỏ đi đâu. Khi có trang sản phẩm, đổi data-href thành href trong index.html và app.js */
 .btn:not([href]){cursor:pointer}
+/* điện thoại: chỉ giữ nét nền bên phải, mờ dần về bên trái */
+@media(max-width:900px){.how .fl{display:none}.how .fr{top:0;bottom:auto;height:min(100%,900px);-webkit-mask:linear-gradient(90deg,#0000 20%,#000 75%);mask:linear-gradient(90deg,#0000 20%,#000 75%)}}
