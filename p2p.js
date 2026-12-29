@@ -12,8 +12,9 @@
  const el=(p,n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
  const still=matchMedia('(prefers-reduced-motion:reduce)');
 
+ const dx=matchMedia('(max-width:700px)'); // điện thoại: sơ đồ dọc 780 x 1500, máy tính: ngang 1905 x 880
  /* co giãn theo chiều rộng khung chứa */
- const fit=()=>{stage.style.transform=`scale(${root.clientWidth/1905})`};
+ const fit=()=>{stage.style.transform=`scale(${root.clientWidth/(dx.matches?780:1905)})`};
  new ResizeObserver(fit).observe(root);fit();
 
  /* ---- Dựng các lớp 3D ---- */
@@ -29,13 +30,12 @@
  disc(top3,166,1,'background:radial-gradient(#0000 80%,#B5380F55 90%,#0000 100%)');
  for(let z=2;z<34;z+=2)disc(top3,153,z,`border:12px solid ${z<6?'#C23C12':'#E04A1B'}`);     // bề dày đĩa giữa
  disc(top3,148,33,'background:#fff');pic(top3,CORE_IMG,34);
- const rim=el(top3,'svg',{viewBox:'755 214 720 720'});rim.style.transform='translateZ(4px)';
- for(const x of[865,1365]){el(rim,'circle',{cx:x,cy:586,r:19,fill:O,opacity:.22});el(rim,'circle',{cx:x,cy:586,r:14,fill:O,opacity:.45});el(rim,'circle',{cx:x,cy:586,r:10,fill:'#fff'})}
+ const rim=el(top3,'svg',{});rim.style.transform='translateZ(4px)';
 
  root.querySelectorAll('[data-coin]').forEach(p=>{for(let z=-14;z<0;z+=2)disc(p,83,z,`border:5px solid ${z<-10?'#C93F14':'#F58A66'}`,135);disc(p,84,0,'background:#fff',135)});
 
  /* ---- Đường chạy của chấm, đúng chiều các mũi tên ---- */
- const LEGS=[
+ const NGANG=[
   {d:'M398 389H554L865 586',tag:0},                                               // Đăng ký vay
   {d:'M865 586A250.3 250.3 0 0 1 1365 586',rim:1},                                // xử lý trên sàn P2P
   {d:'M1365 586L1680 389H1848',tag:1,end:'cho'},                                  // Đơn đủ tiêu chuẩn
@@ -48,17 +48,38 @@
   {d:'M910 136V146Q910 178 942 178H1285Q1317 178 1317 146V136'},                  // qua ngân hàng
   {d:'M1317 136H1518L1848 352',tag:6,end:'cho'},                                  // Thanh toán (ngân hàng -> cho vay)
   {gap:260}];
- const tags=[[495,363,172,0],[1595,478,222,-33],[1659,268,200,33],[592,254,146,-33],[653,488,204,33],[809,110,160,0],[1425,110,156,0]]
-  .map(([x,y,w,r])=>el($('[data-tags]'),'rect',{class:'p2p-tag',x:x-w/2,y:y-16,width:w,height:32,rx:16,transform:`rotate(${r} ${x} ${y})`}));
- const probe=el(flat,'g',{visibility:'hidden'});let total=0;
- for(const l of LEGS){if(l.d){l.p=el(probe,'path',{d:l.d,fill:'none'});l.len=l.p.getTotalLength()}else l.len=l.gap;l.at=total;total+=l.len}
+ const DOC=[ // cùng thứ tự với NGANG
+  {d:'M242 440H261Q285 440 285 464V903',tag:0},
+  {d:'M285 903A250 250 0 1 0 495 903',rim:1},
+  {d:'M495 903V464Q495 440 519 440H538',tag:1,end:'cho'},
+  {d:'M650 328V99Q650 75 626 75H590',tag:2},
+  {d:'M590 75V44Q590 20 566 20H214Q190 20 190 44V75'},
+  {d:'M190 75H154Q130 75 130 99V328',tag:3,end:'vay'},
+  {gap:160},
+  {d:'M285 903V464Q285 440 261 440H242',tag:4,end:'vay'},
+  {d:'M130 328V99Q130 75 154 75H190',tag:5},
+  {d:'M190 75V106Q190 130 214 130H566Q590 130 590 106V75'},
+  {d:'M590 75H626Q650 75 650 99V328',tag:6,end:'cho'},
+  {gap:260}];
+ const NEN=[[495,363,172,0],[1595,478,222,-33],[1659,268,200,33],[592,254,146,-33],[653,488,204,33],[809,110,160,0],[1425,110,156,0]], // nền sáng sau nhãn: tâm x, y, rộng, góc
+  NEND=[[171,735,200,0],[606,760,196,0,72],[503,248,256,0],[238,192,178,0],[141,787,262,0],[246,248,196,0],[533,192,196,0]];
+ let LEGS,tags,total,dots,s=0,cur=null;
  const legAt=s=>LEGS.find(l=>s<l.at+l.len)||LEGS[LEGS.length-1];
- const dots=[];
- for(let i=TAIL;i>=0;i--){const f=1-i/(TAIL+1),mk=p=>{const g=el(p,'g',{visibility:'hidden'});
-   if(i)el(g,'circle',{r:2+8*f,fill:'#FF7A45',opacity:(.5*f*f).toFixed(3)});
-   else{el(g,'circle',{r:22,fill:O,opacity:.16});el(g,'circle',{r:16,fill:O,opacity:.3});el(g,'circle',{r:10,fill:'#fff',stroke:O,'stroke-width':5})}return g};
-  dots.push({i,a:mk(flat),b:mk(rim)})}
- let s=0,cur=null;
+ const build=()=>{
+  const v=dx.matches,box=v?'0 0 780 1500':'170 60 1905 880',g=$('[data-tags]');root.classList.toggle('doc',v);fit();
+  for(const e of[g,flat,rim])e.replaceChildren();
+  g.ownerSVGElement.setAttribute('viewBox',box);flat.setAttribute('viewBox',box);rim.setAttribute('viewBox',v?'30 770 720 720':'755 214 720 720');
+  [['vay',v?130:284],['cho',v?650:1962]].forEach(([k,x])=>{const n=$(`[data-node=${k}]`);n.setAttribute('cx',x);n.setAttribute('cy',v?440:365)});
+  for(const[x,y]of v?[[285,903],[495,903]]:[[865,586],[1365,586]]){el(rim,'circle',{cx:x,cy:y,r:19,fill:O,opacity:.22});el(rim,'circle',{cx:x,cy:y,r:14,fill:O,opacity:.45});el(rim,'circle',{cx:x,cy:y,r:10,fill:'#fff'})}
+  tags=(v?NEND:NEN).map(([x,y,w,r,h=v?44:32])=>el(g,'rect',{class:'p2p-tag',x:x-w/2,y:y-h/2,width:w,height:h,rx:Math.min(22,h/2),transform:`rotate(${r} ${x} ${y})`}));
+  LEGS=v?DOC:NGANG;total=0;const probe=el(flat,'g',{visibility:'hidden'});
+  for(const l of LEGS){if(l.d){l.p=el(probe,'path',{d:l.d,fill:'none'});l.len=l.p.getTotalLength()}else l.len=l.gap;l.at=total;total+=l.len}
+  dots=[];
+  for(let i=TAIL;i>=0;i--){const f=1-i/(TAIL+1),mk=p=>{const g=el(p,'g',{visibility:'hidden'});
+    if(i)el(g,'circle',{r:2+8*f,fill:'#FF7A45',opacity:(.5*f*f).toFixed(3)});
+    else{el(g,'circle',{r:22,fill:O,opacity:.16});el(g,'circle',{r:16,fill:O,opacity:.3});el(g,'circle',{r:10,fill:'#fff',stroke:O,'stroke-width':5})}return g};
+   dots.push({i,a:mk(flat),b:mk(rim)})}
+  s=0;cur=null};
  const place=()=>{
   for(const d of dots){const q=s-d.i*7,l=q<0?{}:legAt(q),on=l.p&&(l.rim?d.b:d.a);
    for(const g of[d.a,d.b])g.setAttribute('visibility',g===on?'visible':'hidden');
@@ -66,6 +87,8 @@
   const l=legAt(s);if(l===cur)return;
   if(cur&&cur.end){const n=$(`[data-node=${cur.end}]`);n.classList.remove('on');n.getBoundingClientRect();n.classList.add('on')}
   cur=l;tags.forEach((t,i)=>t.classList.toggle('on',i===l.tag))};
+
+ build();dx.addEventListener('change',build);
 
  /* ---- Xoay 3D + núm két sắt: chuột đi vòng quanh tâm bên nào, vòng quay theo bên đó ---- */
  const lim=v=>Math.max(-1,Math.min(1,v));

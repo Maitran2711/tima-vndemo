@@ -128,7 +128,7 @@ section{position:relative}
 .how{--net:.6}.how .flow{opacity:var(--net)}
 .flow .run{stroke:#F58A4B;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:46 1400;stroke-dashoffset:46;animation:dash 7s linear infinite}@keyframes dash{to{stroke-dashoffset:-760}}
 @media(max-width:900px){.how{--net:.42}.how .fl{height:70%}.how .fr{height:70%;top:auto;bottom:0}}
-.p2pbox{max-width:1090px;margin:auto;scrollbar-width:none}.swipe{display:none}
+.p2pbox{max-width:1090px;margin:auto;scrollbar-width:none}
 
 /* Dải logo tràn viền, tự chạy. Đổi 45s để chạy nhanh hoặc chậm hơn */
 .lgs{display:flex;overflow:hidden;margin:44px 0 48px;padding:6px 0}.lgs ul{flex:none;display:flex;gap:24px;margin:0;padding:0 24px 0 0;list-style:none;animation:lgs 45s linear infinite}.lgs:hover ul,.lgs:focus-visible ul{animation-play-state:paused}@keyframes lgs{to{transform:translateX(-100%)}}
@@ -244,7 +244,6 @@ section{position:relative}
 }
 @media(max-width:600px){
 .top a{display:none}.top b{margin:auto}.head>.w{height:66px}.how{padding-block:56px}
-.p2pbox{overflow-x:auto;margin-inline:-20px}.p2pbox .p2p{width:660px;margin:0}.swipe{display:block;font-size:13px;color:var(--mut);margin-top:10px}
 .facts b{font-size:16px}.facts span{font-size:13px;line-height:1.3;display:block}.acts{display:grid;gap:12px}.acts .btn{padding:0 16px;font-size:15px;gap:8px}.acts .btn i{width:34px;height:34px;margin-right:-10px}.gridn{--n:1}
 .fab{right:16px;bottom:20px;width:56px;height:56px}.fabb svg{inset:13px}.opts a{left:2px;top:2px}
 .pp{padding:8px 12px 8px 8px;grid-template-columns:32px auto;gap:0 8px}.pp i{width:32px;height:32px}.pp b{font-size:13px}.pp.a{left:-6px}.pp.b{right:-6px}.pp.c{left:-6px}
@@ -352,3 +351,45 @@ section{position:relative}
 @media(max-width:1250px){.num ul{grid-template-columns:repeat(3,minmax(0,1fr));flex:1;gap:12px;max-width:600px}.num b{font-size:32px}.num span{font-size:14px}}
 @media(max-width:920px){.num{padding:48px 0}.num .w{flex-direction:column;align-items:stretch;gap:24px}.num ul{max-width:none}.num h2{white-space:normal}}
 @media(max-width:600px){.num ul{grid-template-columns:1fr 1fr}.num li{height:112px}.num li:first-child{grid-column:1/-1}.num li{background:#ffffff26}}
+/* ===== RÀ SOÁT ĐIỆN THOẠI ===== */
+@media(max-width:700px){.p2pbox{margin-inline:-12px}.how p.lead{font-size:16px;line-height:1.6;margin:10px auto 28px}.how{overflow:hidden}}
+@media(max-width:600px){
+section.prod,section.how,section.net,section.awd,section.say2,section.app{padding-top:56px}section.prod,section.how,section.say2,section.app,section.news{padding-bottom:56px}section.news{padding-top:56px}
+.head .btn{min-height:42px;padding:0 20px;font-size:15px}
+/* banner: phóng to 2 thẻ để đọc được */
+.slides p{font-size:16px;line-height:1.6}
+.art .lim{--w:25cqw;left:50%;top:9%;padding:calc(var(--u)*16) calc(var(--u)*20)}.art .lim div,.art .lim em{display:none}.art .lim small{font-size:calc(var(--u)*24)}.art .lim b{font-size:calc(var(--u)*42);margin:calc(var(--u)*2) 0 0}
+.art .got{left:75.5%;top:19%;width:auto;padding:1cqw 1.2cqw;font-size:1.25cqw}.art .got span{display:none}.art .got b{font-size:2.15cqw}
+/* gói vay: 3 thông tin xếp thành hàng */
+.info .facts{display:grid;grid-template-columns:1fr;gap:0;border:1px solid #F1F1F2;border-radius:16px;padding:4px 16px}
+.info .facts li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;border:0;border-radius:0;padding:13px 0;box-shadow:none!important}.info .facts li+li{border-top:1px solid #F1F1F2}
+.info .facts b{order:3;margin:0;font-size:17px;white-space:nowrap}.info .facts span{order:2;margin:0;font-size:15px}.info h3{margin:14px 0 20px}.info>p{margin:20px 0 24px;font-size:16px}.info{padding:22px 0 26px}
+.say2 .sl{gap:20px}.say2 .ey2,.net .ey2,.app .ey2{font-size:15px;margin-bottom:6px}
+.app li{font-size:15.5px;align-items:flex-start}.app li svg{margin-top:4px}
+.get{display:flex;width:100%;justify-content:space-between}.get>div:last-child{flex:1}.get .st a{width:100%}
+.news .fl{gap:8px}.fl button{min-height:40px;padding:0 14px;font-size:14.5px}
+.cta p{font-size:16px}
+}
+/* hình banner căn giữa: tâm cụm người và xe ở 73.06%, cụm điện thoại ở 66.3% bề ngang thiết kế */
+@media(max-width:920px){.art{width:200%;left:-96.1%}.app1{width:180%;left:-69.4%}}
+.head .btn,.slides .btn{white-space:nowrap}
+@media(max-width:360px){.head .btn{padding:0 15px;font-size:14px}.logo{width:82px;height:auto}.slides .h1,.hero h1{font-size:31px}}
+/* ===== NÚT: không mũi tên, chữ luôn ở giữa ===== */
+.acts .btn,.info .acts .btn,.cta .btn,.slides .btn{justify-content:center;text-align:center;padding:0 28px}
+.st a{justify-content:center;padding:0 12px;white-space:nowrap}
+@media(max-width:600px){
+.say2 .ey2{margin-bottom:-14px!important}
+.fab{width:50px;height:50px;right:14px;bottom:16px}.fabb svg{inset:11px}.totop{min-height:40px;padding:0 16px;font-size:14px;bottom:18px}
+.orb{width:480px;zoom:.72}
+.awl button{min-height:84px}.awl b{text-wrap:balance}
+.app .show{margin-top:56px}
+.hub h3{text-wrap:balance}
+.ap2 .get,.f2 .get{width:100%}
+}
+@media(max-width:345px){.slides .h1,.hero h1{font-size:27px}.orb{zoom:.54}.num span{font-size:13px}.info .facts{padding:2px 12px}.info .facts li{gap:9px}.info .facts b{font-size:16px}.info .facts span{font-size:14px}.app li{font-size:14.5px}.lim small{white-space:nowrap}}
+/* điện thoại: số luôn nằm gọn trong ô */
+@media(max-width:600px){.num li{height:96px;padding:0 8px;min-width:0}.num b{font-size:clamp(20px,6.4vw,26px)}.num li:first-child b{font-size:clamp(24px,7.4vw,30px)}.num span{font-size:13px;margin-top:3px;line-height:1.35}
+.fb>div:first-child{min-width:0;width:100%}.ap2 .st{flex:1}.ap2 .st a{width:100%}}
+@media(max-width:345px){h2{font-size:25px}.num span{font-size:12px}.get{padding:12px;gap:12px}.get .qr{width:92px;height:92px}.get .st a{font-size:14px;gap:7px}.get p{font-size:14.5px}.app .show{zoom:.88}.chips button{font-size:13px;padding:0 10px}}
+@media(max-width:600px){.ap2{min-width:0}.gt2{display:flex;width:100%;max-width:340px}.gt2 .st{flex:1;min-width:0}}
+@media(max-width:345px){.gt2{padding:12px;gap:12px}.gt2 .qr{width:84px;height:84px;flex:none}}

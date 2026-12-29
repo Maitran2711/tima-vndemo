@@ -19,3 +19,14 @@
 .p2p-hit{position:absolute;left:595px;top:164px;width:700px;height:700px;border-radius:50%;cursor:grab;touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}
 .p2p-hit:active{cursor:grabbing}
 .p2p-hit:focus-visible{outline:4px solid #F25424;outline-offset:8px}
+
+/* ===== Điện thoại: sơ đồ dọc, ngân hàng > hai bên > vòng P2P ===== */
+.p2p-stage>.p2p-doc{display:none}
+.p2p.doc{max-width:460px;aspect-ratio:780/1500}
+.p2p.doc .p2p-stage{width:780px;height:1500px}.p2p.doc .p2p-stage>svg{width:780px;height:1500px}
+.p2p.doc .p2p-base{display:none}.p2p.doc .p2p-stage>.p2p-doc{display:block}
+.p2p.doc .p2p-coin{top:305px;left:-5px!important}.p2p.doc .p2p-coin+.p2p-hit{top:315px;left:5px!important}
+.p2p.doc .p2p-hit+.p2p-coin{left:515px!important}.p2p.doc .p2p-hit+.p2p-coin+.p2p-hit{left:525px!important}
+.p2p.doc .p2p-wheel{left:30px;top:770px}.p2p.doc .p2p-wheel+.p2p-hit{left:40px;top:780px}
+.p2p-doc text{font-family:Manrope,sans-serif;fill:#4A1D0E}
+.p2p-doc .lb{font-size:23px;font-weight:800}.p2p-doc .nh{font-size:20.5px}.p2p-doc .tn{font-size:29px;font-weight:800}.p2p-doc .ct{font-size:24px;font-weight:500;fill:#6b4a3e}
