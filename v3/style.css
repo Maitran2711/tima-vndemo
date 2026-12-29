@@ -320,3 +320,5 @@ section{position:relative}
 /* hai nút của gói vay luôn rộng bằng nhau */
 .info .acts{display:inline-grid;grid-template-columns:1fr 1fr;gap:16px}.info .acts .btn{width:100%;justify-content:space-between}
 @media(max-width:600px){.info .acts{display:grid;grid-template-columns:1fr;gap:12px;width:100%}}
+/* cửa sổ hẹp: chữ banner không đè lên hình */
+@media(min-width:921px) and (max-width:1250px){.slides p{max-width:calc(100vw - 655px)}}
