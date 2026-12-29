@@ -409,3 +409,5 @@ section.prod,section.how,section.net,section.awd,section.say2,section.app{paddin
 @media(min-width:601px) and (max-width:920px){.say2 .ey2{margin-bottom:-18px}}
 /* trình duyệt cũ chưa hỗ trợ overflow:clip (iOS dưới 16) */
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
+/* nút Đăng ký vay: tạm chưa trỏ đi đâu. Khi có trang sản phẩm, đổi data-href thành href trong index.html và app.js */
+.btn:not([href]){cursor:pointer}
