@@ -9,7 +9,7 @@
 @font-face{font-family:"Be Vietnam Pro";src:url(fonts/be-vietnam-pro-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+20AC,U+2212}
 :root{color-scheme:light;--o1:#F05A2B;--o2:#FF8E53;--or:#EE5A2A;--ink:#1D1D1F;--tx:#3a3a3c;--mut:#737378;--peach:#FFF2EA;--cream:#FFF6F0;--g:linear-gradient(90deg,var(--o1),var(--o2))}
 *{box-sizing:border-box;min-width:0}
-html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:128px}
 body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 Manrope,"Segoe UI",sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}ul{list-style:none}
@@ -311,3 +311,5 @@ section{position:relative}
 .hub{flex-wrap:wrap}.hub h3{width:100%}.hub h3 br{display:none}.fb{grid-template-columns:1fr 1fr}.ap2{grid-column:1/-1}}
 @media(max-width:600px){.tabs button{height:58px}.app{padding:56px 0 44px}.get{padding:16px;gap:16px}.get .qr{width:112px;height:112px}.get .st a{width:150px}.awl button{grid-template-columns:44px 46px 1fr;gap:12px;padding:12px 8px 12px 14px;min-height:96px}.awl time{font-size:19px}.awl i{width:46px;height:46px}.awl svg{width:23px;height:23px}.awl b{font-size:16px}.awl small{font-size:13px}.fc{padding:22px 18px}.fg4{grid-template-columns:1fr;gap:22px}.dd.s1,.dd.s2,.hub .mp{width:100%;flex:1 1 100%}.hub .mp{justify-content:center}.hub .ad:not(:empty){display:block;font-size:14px;color:var(--mut);line-height:1.5}.fe{padding-bottom:84px}.lgs li{width:160px;height:70px}.qs figcaption{padding:0;margin-top:26px}.qn{position:static;margin-top:20px;justify-content:flex-end}.qs .cl{top:-56px}.facts b{white-space:normal;font-size:15.5px;margin-top:12px}.facts svg{width:32px;height:32px}.news{padding:64px 0 56px}}
 @media(max-width:920px){.app>.w{grid-template-columns:minmax(0,1fr)}.app .show{max-width:580px;margin:72px auto 0;width:100%}.app ul{margin:22px 0 28px}}
+/* đầu trang: ghim cả thanh cam và thanh menu khi cuộn */
+.top{position:sticky;top:0;z-index:51;height:38px}.head{top:38px}
