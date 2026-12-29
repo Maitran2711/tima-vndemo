@@ -122,10 +122,10 @@ const STORY=7; // số giây hiển thị mỗi gói
  $('.how .fl').innerHTML=`<defs>${grad('hL',0,0,1,0,[[0,.6],[1,.6]])}</defs><g transform="translate(-1305.500 354) rotate(-15)">${lines(15,'hL',99)+f}</g>`;}
 {const b=$('.p2pbox');b.scrollLeft=(b.scrollWidth-b.clientWidth)/2}
 
-/* ===== Giải thưởng: bấm năm để đổi nội dung trong khung, tự chuyển mỗi AWARD giây ===== */
+/* ===== Giải thưởng: bấm năm để đổi chữ trên ảnh cúp, tự chuyển mỗi AWARD giây ===== */
 const AWARD=5;
 {const bs=$$('.awl button'),fr=$('.fra'),box=$('.awg');let cur=1,see=false,held=false;
- const set=(i,an=true)=>{cur=i;bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const d=bs[i].dataset;fr.children[0].textContent=d.b;fr.children[1].innerHTML=d.s;fr.children[2].textContent=d.b===d.y?'':d.y;fr.classList.remove('go');void fr.offsetWidth;if(an)fr.classList.add('go')};
+ const set=(i,an=true)=>{cur=i;bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const d=bs[i].dataset;fr.children[0].textContent=d.b;fr.children[1].textContent=d.s;fr.children[2].textContent=d.n;fr.classList.toggle('dai',d.b.length>8);fr.classList.remove('go');void fr.offsetWidth;if(an)fr.classList.add('go')};
  bs.forEach((b,i)=>b.onclick=()=>{held=true;set(i)});set(1,false);
  new IntersectionObserver(e=>see=e[e.length-1].isIntersecting,{threshold:.4}).observe(box);
  box.addEventListener('pointerenter',()=>held=true);box.addEventListener('pointerleave',()=>held=false);
