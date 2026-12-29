@@ -251,7 +251,7 @@ chips.forEach((c,i)=>c.onclick=()=>{play(i);if(show.getBoundingClientRect().top<
 /* ===== Hiện dần: cuộn đến đâu, từng mục hiện đến đó =====
    Thêm/bớt mục tại đây. Kiểu: up (từ dưới lên), lf (từ trái), rt (từ phải), zo (phóng nhẹ) */
 const SHOW={
- up:'.mid .eye,.mid h2,.tabs,.info>*:not(.facts),.facts li,.how .eye,.how h2,.how .lead,.swipe,.net .ey2,.net h2,.hd2>p,.lgs,.h2s,.awl li,.pc,.say2 .ey2,.say2 h2,.orb,.app .ey2,.app h2,.app li,.app .get,.chips button,.note,.news h2,.fl button,.gridn a,.cta h2,.cta p,.cta .btn,.fc,.ap2,.fb>div',
+ up:'.mid .eye,.mid h2,.tabs,.info>*:not(.facts),.facts li,.how .eye,.how h2,.how .lead,.swipe,.num .eye,.num h2,.num li,.net .ey2,.net h2,.hd2>p,.lgs,.h2s,.awl li,.pc,.say2 .ey2,.say2 h2,.orb,.app .ey2,.app h2,.app li,.app .get,.chips button,.note,.news h2,.fl button,.gridn a,.cta h2,.cta p,.cta .btn,.fc,.ap2,.fb>div',
  rt:'.pic,.more,.cup,.qt',
  zo:'.p2pbox,.show'};
 const STEP=90; // khoảng cách giữa các mục hiện cùng lúc (mili giây)
@@ -284,4 +284,11 @@ if(!calm){
  make($('.s1'),a=>{const t=a.dataset.t;s2.all.forEach(l=>l.hidden=!!t&&l.dataset.t!==t);s2.pick(s2.all.find(l=>!l.hidden))});
  // chưa chọn điểm nào thì nút Chỉ đường mở danh sách để khách chọn
  $('.hub .mp').addEventListener('click',e=>{if(e.currentTarget.getAttribute('href')[0]==='#'){e.preventDefault();e.stopPropagation();const b=$('.s2 button');b.focus();if(!$('.s2').classList.contains('on'))b.click()}})}
+/* Những con số: đếm tăng dần khi cuộn tới, ô trắng tự chuyển mỗi SO giây, rê chuột để chọn */
+{const SO=3,li=$$('.num li'),box=$('.num ul');let i=0,see=false,held=false;
+ const on=k=>{i=k;li.forEach((l,j)=>l.classList.toggle('on',j===k))};
+ li.forEach((l,k)=>l.addEventListener('pointerenter',()=>{held=true;on(k)}));box.addEventListener('pointerleave',()=>held=false);
+ if(!calm){const o=new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting;if(!see||box.dataset.xong)return;box.dataset.xong=1;
+   $$('b',box).forEach(b=>{const n=+b.dataset.n,t0=performance.now(),f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1700));b.textContent=Math.round(n*(1-(1-k)**3)).toLocaleString('en-US')+b.dataset.s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})},{threshold:.3});o.observe(box);
+  setInterval(()=>{if(see&&!held&&!document.hidden)on((i+1)%li.length)},SO*1000)}}
 }
