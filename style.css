@@ -332,14 +332,3 @@ section{position:relative}
 .slides p{font-size:18px;line-height:1.78;color:#6c6967;margin:14px 0 30px;max-width:546px}.slides .btn{min-height:52px;padding:0 16px 0 24px;gap:16px;font-weight:500}.slides>div{align-self:center}
 @media(min-width:921px) and (max-width:1250px){.slides p{max-width:min(556px,100vw - 560px);line-height:1.6}}
 @media(max-width:920px){.hero{aspect-ratio:auto;min-height:0}.slides>div{align-self:start}.slides p{line-height:1.6;margin:10px 0 22px}.pill{font-size:14.5px!important}.art{width:190%;left:-90%}.app1{width:180%;left:-80%}.art .lim{left:50%;top:5%;--w:17cqw}.art .got{left:80%;top:13%;width:14.5cqw}}
-/* Màn hình rộng: banner và thanh menu giãn đúng tỉ lệ thiết kế 1440 (lề 120 = 8.333vw) */
-@media(min-width:1441px){
-.top>.w,.head>.w,.hero>.w{width:83.334vw}
-.hero{max-height:none}
-.hero h1,.hero .h1{font-size:min(4.3vw,104px)}
-.slides{width:47.2vw}
-.slides p{font-size:min(1.25vw,26px);max-width:38vw;margin:.95vw 0 2vw}
-.pill{font-size:min(1.146vw,24px)!important;padding:.55em 1.1em .55em .75em;margin:0 0 .95vw!important}
-.slides .btn{font-size:clamp(16px,1.05vw,22px);min-height:max(52px,3.4vw);padding:0 1.05em 0 1.5em}
-.dots{margin-top:max(30px,2vw)}
-}
