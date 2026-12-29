@@ -289,4 +289,29 @@ if(!calm){
  if(!calm){const o=new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting;if(!see||box.dataset.xong)return;box.dataset.xong=1;
    $$('b',box).forEach(b=>{const n=+b.dataset.n,t0=performance.now(),f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1700));b.textContent=Math.round(n*(1-(1-k)**3)).toLocaleString('en-US')+b.dataset.s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})},{threshold:.3});o.observe(box);
   setInterval(()=>{if(see&&!held&&!document.hidden)on((i+1)%li.length)},SO*1000)}}
+/* ===== GÓP Ý: popup khi xem tới cuối trang, form chấm sao, gửi về Google Sheet =====
+   NHAN là link nhận dữ liệu của Google Sheet. Để trống thì toàn bộ phần góp ý được ẩn */
+{const NHAN='';
+ const nut=$('.gynut'),moi=$('.gymoi'),hop=$('.gyform'),f=$('form',hop),ok=$('.gyok',hop),loi=$('.gyl',f),gui=$('[type=submit]',f),KEY='tima-gop-y';
+ const thu=/[?&]xemthu=gopy/.test(location.search); // xem thử giao diện khi chưa có link nhận
+ if((NHAN||thu)&&hop.showModal&&!/claude/.test(location.hostname)){
+  const nho=v=>{try{if(v)sessionStorage.setItem(KEY,v);return sessionStorage.getItem(KEY)}catch{return null}};
+  const TEN=['','Chưa ổn','Cần sửa','Tạm được','Tốt','Rất tốt'];
+  const mo=()=>{moi.close();f.hidden=false;ok.hidden=true;loi.textContent='';hop.showModal();hop.scrollTop=0};
+  nut.hidden=false;nut.onclick=mo;
+  $$('[data-gy=mo]').forEach(b=>b.onclick=mo);$('[data-gy=sau]').onclick=()=>moi.close();$('[data-gy=dong]').onclick=()=>hop.close();
+  $$('.gyx').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+  moi.addEventListener('click',e=>{if(e.target===moi)moi.close()});
+  f.addEventListener('change',e=>{const s=e.target.closest('fieldset');if(s)$('output',s).textContent=TEN[e.target.value]});
+  if(!nho()){const o=new IntersectionObserver(e=>{if(!e[0].isIntersecting||$('dialog[open]'))return;o.disconnect();setTimeout(()=>{if(!$('dialog[open]')&&!nho()){nho('da-hien');moi.showModal()}},700)},{threshold:.6});o.observe($('.fb'))}
+  f.onsubmit=async e=>{e.preventDefault();if(gui.disabled)return;const d=new FormData(f),diem={};
+   $$('fieldset',f).forEach(s=>{const n=$('input',s).name,v=d.get(n);if(v)diem[n]=+v});const note=(d.get('note')||'').trim();
+   if(!Object.keys(diem).length&&!note){loi.textContent='Anh/chị chấm ít nhất một mục hoặc viết vài dòng góp ý giúp nhé.';return}
+   loi.textContent='';gui.disabled=true;gui.textContent='Đang gửi…';const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);
+   try{if(!NHAN)throw 0;
+    const r=await fetch(NHAN,{method:'POST',signal:c.signal,body:JSON.stringify({diem,note,ten:d.get('ten'),bophan:d.get('bophan'),web:d.get('web'),thietbi:innerWidth<=700?'Điện thoại':innerWidth<=1100?'Máy tính bảng':'Máy tính',manhinh:innerWidth+' x '+innerHeight})});
+    if(!(await r.json()).ok)throw 0;
+    nho('da-gui');f.reset();$$('output',f).forEach(x=>x.textContent='');f.hidden=true;ok.hidden=false;hop.scrollTop=0;ok.focus()}
+   catch{loi.textContent=NHAN?'Chưa gửi được. Nội dung vẫn còn đây, anh/chị kiểm tra mạng rồi bấm gửi lại.':'Đây là bản xem thử, chưa nối với Google Sheet nên chưa gửi được.'}
+   clearTimeout(t);gui.disabled=false;gui.textContent='Gửi góp ý'}}}
 }
