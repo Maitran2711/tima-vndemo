@@ -317,3 +317,6 @@ section{position:relative}
 @media(max-width:920px){.app>.w{grid-template-columns:minmax(0,1fr)}.app .show{max-width:580px;margin:72px auto 0;width:100%}.app ul{margin:22px 0 28px}}
 /* đầu trang: ghim cả thanh cam và thanh menu khi cuộn */
 .top{position:sticky;top:0;z-index:51;height:38px}.head{top:38px}
+/* hai nút của gói vay luôn rộng bằng nhau */
+.info .acts{display:inline-grid;grid-template-columns:1fr 1fr;gap:16px}.info .acts .btn{width:100%;justify-content:space-between}
+@media(max-width:600px){.info .acts{display:grid;grid-template-columns:1fr;gap:12px;width:100%}}
