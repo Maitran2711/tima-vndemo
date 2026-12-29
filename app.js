@@ -74,13 +74,15 @@ const PROD=[ // thứ tự ở đây trùng thứ tự tab. l: nhãn dưới 3 s
   c:['Hạn mức vay Mua xe ô tô','2,000,000,000đ','Thời hạn lên tới 36 tháng','Giải ngân trong ngày','Đăng ký vay mua xe'],bg:'<img class="full" src="img/p-mua-oto.webp" alt="Gia đình nhận chìa khoá ô tô từ tư vấn viên Tima">',fg:''},
  {tag:'Vay qua Đăng ký xe máy',h:'Xe vẫn chạy, vốn sẵn sàng<br>Vay đến 50 triệu đồng',f:['Đến 50 Triệu','Đến 36 tháng','2 giờ'],l:'Giải ngân trong ngày',p:'Tận dụng đăng ký xe máy để tiếp cận nguồn vốn phục vụ chi tiêu, sinh hoạt và những nhu cầu tài chính phát sinh. Đăng ký thuận tiện, vẫn sử dụng xe đi lại.',
   k:'gon',c:['Vay qua Đăng ký Xe máy','50,000,000đ'],bg:'<img class="full" src="img/p-xe-may.webp" alt="Hai khách hàng đi xe máy cầm giấy đăng ký xe">',fg:''}];
-const IC=['<circle cx="29" cy="30" r="13" fill="#F4743F"/><circle cx="18" cy="18" r="16" fill="#FBC4AC" stroke="#fff" stroke-width="2.500"/><path d="M22.500 14.500c-.6-1.700-2.300-2.400-4.500-2.400-2.500 0-4.300 1-4.300 3 0 4.300 9 1.800 9 6.200 0 2-2 3.100-4.600 3.100-2.500 0-4.300-1-4.800-2.900M18 9.500v17.500" stroke="#F05A2B" stroke-width="2.600" fill="none" stroke-linecap="round"/>',
- '<path d="M5 17h34v17a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6z" fill="#FBC4AC"/><path d="M5 14v-1a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v1z" fill="#F05A2B"/><path d="M14 3v7M30 3v7" stroke="#F05A2B" stroke-width="3" stroke-linecap="round"/><g fill="#F05A2B"><circle cx="15" cy="25" r="2"/><circle cx="22" cy="25" r="2"/><circle cx="29" cy="25" r="2"/><circle cx="15" cy="32" r="2"/><circle cx="22" cy="32" r="2"/><circle cx="29" cy="32" r="2"/></g>',
- '<rect x="8" y="8" width="28" height="28" rx="5" fill="#FBC4AC"/><rect x="8" y="8" width="28" height="28" rx="5" fill="#FBC4AC" transform="rotate(45 22 22)"/><path d="M28 16L16 28" stroke="#F05A2B" stroke-width="2.800" stroke-linecap="round"/><circle cx="16.500" cy="17" r="2.400" fill="#F05A2B"/><circle cx="27.500" cy="27" r="2.400" fill="#F05A2B"/>',
- '<circle cx="21" cy="24" r="16.500" fill="#FBC4AC"/><path d="M25.500 20.500c-.6-1.700-2.300-2.400-4.500-2.400-2.500 0-4.300 1-4.300 3 0 4.300 9 1.800 9 6.200 0 2-2 3.100-4.600 3.100-2.500 0-4.300-1-4.800-2.900M21 15.500v17.500" stroke="#F05A2B" stroke-width="2.600" fill="none" stroke-linecap="round"/><path d="M41 3l-8 8M33 4.500V11h6.500" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 3l-8 8M33 4.500V11h6.500" stroke="#F05A2B" stroke-width="2.800" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'];
+const AR='<svg class="ar" viewBox="0 0 24 14" width="20" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h21M16.500 1.500L22 7l-5.500 5.500"/></svg>';
+const IC=[ // ví, lịch, phần trăm, giải ngân nhanh
+ '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h27a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#FFE3DA" stroke="none"/><path d="M4 15l19-9 5 9M4 15v18a4 4 0 0 0 4 4h23a4 4 0 0 0 4-4v-3M35 21v-2a4 4 0 0 0-4-4H4M12 15L27 9l3.500 6M39 21H29a4.500 4.500 0 0 0 0 9h10z"/><circle cx="30" cy="25.500" r="1"/></g>',
+ '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="34" height="31" rx="4" fill="#FFE3DA" stroke="none"/><rect x="4" y="7" width="34" height="31" rx="4"/><path d="M4 15.500h34M12 3.500v7M30 3.500v7M9.500 21h4M28.500 21h4M9.500 31h4M28.500 31h4"/><circle cx="21" cy="26.500" r="6.500" fill="#fff"/><path d="M21 23v4l2.500 1.500"/></g>',
+ '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4l4.800 3.300 5.800-.2 1.700 5.500 4.700 3.500L37.200 22l1.800 5.900-4.700 3.500-1.700 5.500-5.800-.2L22 40l-4.800-3.300-5.800.2-1.700-5.500L5 27.900 6.800 22 5 16.100l4.700-3.500 1.700-5.500 5.800.2z" fill="#FFE3DA"/><path d="M27 17L17 27"/><circle cx="17.500" cy="17.500" r="2"/><circle cx="26.500" cy="26.500" r="2"/></g>',
+ '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="23" r="15" fill="#FFE3DA"/><path d="M24 14.500V23l5.500 3.500M3 15h7M2 23h5M4 31h6"/></g>'];
 const CARD=['<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M2 8h16M5.500 13h3"/></svg>','<svg viewBox="0 0 20 20"><path d="M4 3h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-5l-4 3v-3H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#F7A585"/><circle cx="16" cy="4" r="3.200" fill="#F05A2B"/></svg>'];
 const LB=['Hạn mức tối đa','Thời hạn vay','Lãi suất tham khảo'],pane=$('#pane'),tabs=$$('.tabs button');
-const html=d=>`<div class="info"><span class="tag">${d.tag}</span><h3>${d.h}</h3><ul class="facts">${d.f.map((x,k)=>`<li><svg viewBox="0 0 44 44" aria-hidden="true">${IC[k===2&&d.l?3:k]}</svg><b>${x}</b><span>${k===2&&d.l||LB[k]}</span></li>`).join('')}</ul><p>${d.p}</p><div class="acts"><a class="btn" href="#ung-dung">Đăng ký vay <i>→</i></a><a class="btn line" href="#cach-hoat-dong">Tìm hiểu thêm <i>→</i></a></div></div><div class="pic">${d.bg}<div class="lim ${d.k||''}" aria-hidden="true"><small>${d.k==='tb'?CARD[1]:CARD[0]}${d.c[0]}</small><b>${d.c[1]}</b>${d.c[2]?`<div><span>${d.c[2]}</span><span>${d.c[3]}</span></div>`:''}${d.c[4]?`<em>${d.c[4]} &nbsp;→</em>`:''}</div>${d.fg}</div>`;
+const html=d=>`<div class="info"><span class="tag">${d.tag}</span><h3>${d.h}</h3><ul class="facts">${d.f.map((x,k)=>`<li><svg viewBox="0 0 44 44" aria-hidden="true">${IC[k===2&&d.l?3:k]}</svg><b>${x}</b><span>${k===2&&d.l||LB[k]}</span></li>`).join('')}</ul><p>${d.p}</p><div class="acts"><a class="btn" href="#ung-dung">Đăng ký vay ngay ${AR}</a><a class="btn line" href="#cach-hoat-dong">Tìm hiểu thêm ${AR}</a></div></div><div class="pic">${d.bg}<div class="lim ${d.k||''}" aria-hidden="true"><small>${d.k==='tb'?CARD[1]:CARD[0]}${d.c[0]}</small><b>${d.c[1]}</b>${d.c[2]?`<div><span>${d.c[2]}</span><span>${d.c[3]}</span></div>`:''}${d.c[4]?`<em>${d.c[4]} &nbsp;→</em>`:''}</div>${d.fg}</div>`;
 const pick=(i,anim=true)=>{const d=PROD[i];
  tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
  const bar=tabs[0].parentNode;bar.scrollTo({left:tabs[i].offsetLeft-bar.offsetLeft-40,behavior:'smooth'});
@@ -120,48 +122,26 @@ const STORY=7; // số giây hiển thị mỗi gói
  $('.how .fl').innerHTML=`<defs>${grad('hL',0,0,1,0,[[0,.6],[1,.6]])}</defs><g transform="translate(-1305.500 354) rotate(-15)">${lines(15,'hL',99)+f}</g>`;}
 {const b=$('.p2pbox');b.scrollLeft=(b.scrollWidth-b.clientWidth)/2}
 
-/* ===== Con số đếm lên ===== */
-const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);if(calm)return;
- const b=e.target,n=+b.dataset.n,t0=performance.now();const go=t=>{const p=Math.min(1,(t-t0)/1600);b.textContent=vnd(n*(1-(1-p)**3))+b.dataset.s;if(p<1)requestAnimationFrame(go)};requestAnimationFrame(go)}),{threshold:.6});
-$$('.num b').forEach(b=>cnt.observe(b));
-const ns=$$('.num li');ns.forEach(l=>l.onpointerenter=()=>ns.forEach(x=>x.classList.toggle('on',x===l)));
+/* ===== Giải thưởng: bấm năm để đổi nội dung trong khung, tự chuyển mỗi AWARD giây ===== */
+const AWARD=5;
+{const bs=$$('.awl button'),fr=$('.fra'),box=$('.awg');let cur=1,see=false,held=false;
+ const set=(i,an=true)=>{cur=i;bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const d=bs[i].dataset;fr.children[0].textContent=d.b;fr.children[1].innerHTML=d.s;fr.children[2].textContent=d.b===d.y?'':d.y;fr.classList.remove('go');void fr.offsetWidth;if(an)fr.classList.add('go')};
+ bs.forEach((b,i)=>b.onclick=()=>{held=true;set(i)});set(1,false);
+ new IntersectionObserver(e=>see=e[e.length-1].isIntersecting,{threshold:.4}).observe(box);
+ box.addEventListener('pointerenter',()=>held=true);box.addEventListener('pointerleave',()=>held=false);
+ if(!calm)setInterval(()=>{if(see&&!held&&!document.hidden)set((cur+1)%bs.length)},AWARD*1000)}
 
-/* ===== Vòng nguyệt quế: 2 nhánh, 20 lá mỗi nhánh ===== */
-$$('.aw svg').forEach((v,q)=>{let o=`<defs><linearGradient id="lg${q}" gradientUnits="userSpaceOnUse" x1="-140" x2="140" y1="0" y2="0"><stop stop-color="#EE5528"/><stop offset="1" stop-color="#FF9259"/></linearGradient></defs>`;
- for(const s of[-1,1]){o+=`<g class="br ${s<0?'bl':'bR'}">`;
-  for(let i=0;i<10;i++){const a=(20+i*9.7)*Math.PI/180;
-   for(const k of[1,-1]){const R=126+k*8,x=s*R*Math.sin(a),y=-125+R*Math.cos(a);
-    const dir=Math.atan2(-Math.sin(a),s*Math.cos(a))*180/Math.PI+s*k*24;
-    o+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${dir.toFixed(1)})"><path class="lf" style="--i:${i};--r:${s*k*20}deg" d="M0 0C3-8 12-9 19-1C13 5 5 6 0 0z" fill="${s<0?(i>4?'#EE5528':'#F2662F'):(i>4?'#FF8A50':'#FA7E45')}"/></g>`}}
-  o+='</g>'}
- v.innerHTML=o+'<circle class="dot" r="8.500" fill="#F4743F"/>'});
-const aw=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;aw.unobserve(e.target);const i=$$('.aw>div').indexOf(e.target);setTimeout(()=>{e.target.classList.add('go');setTimeout(()=>e.target.classList.remove('go'),1700)},i*260)}),{threshold:.7});
-$$('.aw>div').forEach(e=>{aw.observe(e);e.addEventListener('click',()=>{e.classList.remove('go');void e.offsetWidth;e.classList.add('go');setTimeout(()=>e.classList.remove('go'),1800)})});
-
-/* ===== Đối tác, tin tức ===== */
-/* Đối tác: slide chạy vòng. Thêm đối tác chỉ cần thêm <figure>, số chấm tự tăng. SAY = giây mỗi lượt */
-const SAY=5;
-{const box=$('.cards'),org=$$('.cards figure'),n=org.length,cd=$('.cd');let held=false,see=false,timer,idle;
- // nhân đôi 2 bên để kéo mãi không hết
- org.forEach(f=>{const a=f.cloneNode(true),b=f.cloneNode(true);[a,b].forEach(x=>x.setAttribute('aria-hidden','true'));box.insertBefore(a,org[0]);box.append(b)});
- const step=()=>org[0].offsetWidth+24,at=()=>Math.round(box.scrollLeft/step()),jump=x=>{box.style.scrollSnapType='none';box.scrollTo({left:x,behavior:'instant'});box.style.scrollSnapType=''};
- cd.innerHTML=org.map((_,i)=>`<button type="button" aria-label="Đối tác ${i+1}"></button>`).join('');
- const mark=()=>{const c=((at()%n)+n)%n;[...cd.children].forEach((b,i)=>{b.classList.toggle('on',i===c);b.setAttribute('aria-current',i===c)})};
- const to=i=>box.scrollTo({left:i*step(),behavior:calm?'auto':'smooth'});
- const home=()=>{const i=at();if(i<n)jump(box.scrollLeft+n*step());else if(i>=2*n)jump(box.scrollLeft-n*step())};
- const auto=()=>{clearInterval(timer);if(!calm)timer=setInterval(()=>{if(see&&!held&&sx===null&&!document.hidden)to(at()+1)},SAY*1000)};
- let sx=null,sl=0,moved=false,w=innerWidth;
- jump(n*step());mark();auto();
- addEventListener('resize',()=>{if(innerWidth===w)return;w=innerWidth;jump(n*step());mark()});
- box.addEventListener('scroll',()=>{mark();clearTimeout(idle);idle=setTimeout(()=>{if(sx===null)home()},140)},{passive:true});
- $$('.arr button').forEach((b,i)=>b.onclick=()=>{to(at()+(i?1:-1));auto()});
- [...cd.children].forEach((b,i)=>b.onclick=()=>{to(at()-at()%n+i);auto()});
- new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting;if(see)home()},{threshold:.4}).observe(box);
+/* ===== Đối tác chia sẻ: thêm đối tác chỉ cần thêm <figure>. SAY = giây mỗi ý kiến ===== */
+const SAY=7;
+{const box=$('.qt'),fg=$$('.qs figure'),n=fg.length;let cur=0,see=false,held=false,timer,x0=null;
+ const set=i=>{cur=(i+n)%n;fg.forEach((f,k)=>{f.classList.toggle('on',k===cur);f.setAttribute('aria-hidden',k!==cur)});clearInterval(timer);if(!calm)timer=setInterval(()=>{if(see&&!held&&!document.hidden)set(cur+1)},SAY*1000)};
+ const [a,b]=$$('.qn button');a.onclick=()=>set(cur-1);b.onclick=()=>set(cur+1);set(0);
+ new IntersectionObserver(e=>see=e[e.length-1].isIntersecting,{threshold:.4}).observe(box);
  box.addEventListener('pointerenter',e=>held=e.pointerType==='mouse');box.addEventListener('pointerleave',()=>held=false);
- box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;home();sx=e.clientX;sl=box.scrollLeft;moved=false});
- addEventListener('pointermove',e=>{if(sx===null)return;const d=e.clientX-sx;if(Math.abs(d)>6){moved=true;box.classList.add('drag')}if(moved)box.scrollLeft=sl-d});
- addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(!moved)return;const s=step(),g=Math.abs(d)<60?0:Math.max(1,Math.round(Math.abs(d)/s));to(Math.round(sl/s)+(d<0?g:-g));setTimeout(()=>box.classList.remove('drag'),500);auto()});
- box.addEventListener('dragstart',e=>e.preventDefault())}
+ box.style.touchAction='pan-y';box.addEventListener('pointerdown',e=>{if(!e.button&&!e.target.closest('button'))x0=e.clientX});
+ addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)set(cur+(d<0?1:-1))});addEventListener('pointercancel',()=>x0=null)}
+
+/* ===== Tin tức ===== */
 /* Tin tức: lướt ngang, chấm trang như banner, tự chuyển mỗi NEWS giây */
 const NEWS=6,fs=$$('.fl button'),nw=$('.gridn'),nd=$('.news .nd'),art=$$('.gridn a');
 {let pages=1,cur=0,see=false,held=false,timer;
@@ -271,9 +251,9 @@ chips.forEach((c,i)=>c.onclick=()=>{play(i);if(show.getBoundingClientRect().top<
 /* ===== Hiện dần: cuộn đến đâu, từng mục hiện đến đó =====
    Thêm/bớt mục tại đây. Kiểu: up (từ dưới lên), lf (từ trái), rt (từ phải), zo (phóng nhẹ) */
 const SHOW={
- up:'.two .eye,.two h2,.two>p,.tabs,.info>*:not(.facts),.facts li,.how .eye,.how h2,.how .lead,.swipe,.num .eye,.num h2,.num li,.trust .eye,.trust h2,.lgs,.say .eye,.say h2,.app>.w,.app .eye,.app h2,.app li,.app .get,.chips button,.note,.news h2,.fl button,.gridn a,.cols>div,.appbar,.hub',
- rt:'.pic,.arr,.cards,.more',
- zo:'.p2pbox,.aw>div,.show'};
+ up:'.mid .eye,.mid h2,.tabs,.info>*:not(.facts),.facts li,.how .eye,.how h2,.how .lead,.swipe,.net .ey2,.net h2,.hd2>p,.lgs,.h2s,.awl li,.pc,.say2 .ey2,.say2 h2,.orb,.app .ey2,.app h2,.app li,.app .get,.chips button,.note,.news h2,.fl button,.gridn a,.cta h2,.cta p,.cta .btn,.fc,.ap2,.fb>div',
+ rt:'.pic,.more,.cup,.qt',
+ zo:'.p2pbox,.show'};
 const STEP=90; // khoảng cách giữa các mục hiện cùng lúc (mili giây)
 if(!calm){
  const seen=new IntersectionObserver(es=>{let n=0;
@@ -287,7 +267,7 @@ if(!calm){
 {const go=v=>{$('.hub .ad').textContent=v;$('.hub .mp').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v)};
  const make=(d,done)=>{const b=$('button',d),ul=$('ul',d),all=$$('li',d);let at=null;
   const vis=()=>all.filter(l=>!l.hidden),mark=l=>{at=l;all.forEach(x=>x.classList.toggle('at',x===l));if(l&&d.classList.contains('on')){b.setAttribute('aria-activedescendant',l.id);l.scrollIntoView({block:'nearest'})}else b.removeAttribute('aria-activedescendant')};
-  const open=o=>{d.classList.toggle('on',o);b.setAttribute('aria-expanded',o);mark(o?all.find(l=>l.getAttribute('aria-selected')==='true'):null)};
+  const open=o=>{d.classList.toggle('on',o);b.setAttribute('aria-expanded',o);mark(o?all.find(l=>l.getAttribute('aria-selected')==='true')||vis()[0]:null)};
   const pick=l=>{all.forEach(x=>x.setAttribute('aria-selected',x===l));$('span',b).textContent=l.textContent;open(false);done(l)};
   b.onclick=()=>open(!d.classList.contains('on'));
   all.forEach(l=>{l.onmousemove=()=>{if(at!==l)mark(l)};l.onclick=()=>{pick(l);b.focus()}});
@@ -302,5 +282,6 @@ if(!calm){
   return{all,pick}};
  const s2=make($('.s2'),l=>go(l.dataset.v));
  make($('.s1'),a=>{const t=a.dataset.t;s2.all.forEach(l=>l.hidden=!!t&&l.dataset.t!==t);s2.pick(s2.all.find(l=>!l.hidden))});
- go(s2.all[0].dataset.v)}
+ // chưa chọn điểm nào thì nút Chỉ đường mở danh sách để khách chọn
+ $('.hub .mp').addEventListener('click',e=>{if(e.currentTarget.getAttribute('href')[0]==='#'){e.preventDefault();e.stopPropagation();const b=$('.s2 button');b.focus();if(!$('.s2').classList.contains('on'))b.click()}})}
 }
