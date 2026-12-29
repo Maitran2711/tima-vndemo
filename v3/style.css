@@ -399,3 +399,7 @@ section.prod,section.how,section.net,section.awd,section.say2,section.app{paddin
 @media(max-width:345px){.gt2{padding:12px;gap:12px}.gt2 .qr{width:84px;height:84px;flex:none}}
 @media(min-width:1251px){.awl button{gap:24px}}
 @media(max-width:600px){.fra small{font-size:3.5cqw}}
+/* điện thoại: bỏ mã QR, chỉ còn 2 nút tải */
+@media(max-width:700px){.get .qr,.gt2 .qr{display:none}.get{display:block;width:100%;text-align:center;padding:18px 16px}.gt2{display:block;width:100%;max-width:none;padding:14px}
+.get .st,.gt2 .st{grid-template-columns:1fr 1fr;gap:10px}.get .st a,.gt2 .st a{width:100%;min-width:0;min-height:46px;padding:0 8px;font-size:15px;gap:8px}.get p{margin-bottom:12px}}
+@media(max-width:345px){.get .st,.gt2 .st{grid-template-columns:1fr}}
