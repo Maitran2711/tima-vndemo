@@ -394,7 +394,7 @@ section.prod,section.how,section.net,section.awd,section.say2,section.app{paddin
 /* điện thoại: số luôn nằm gọn trong ô */
 @media(max-width:600px){.num li{height:96px;padding:0 8px;min-width:0}.num b,.num .on b{font-size:clamp(20px,6.4vw,26px)}.num li:first-child b,.num li.on:first-child b{font-size:clamp(24px,7.4vw,30px)}.num span{font-size:13px;margin-top:3px;line-height:1.35}
 .fb>div:first-child{min-width:0;width:100%}.ap2 .st{flex:1}.ap2 .st a{width:100%}}
-@media(max-width:345px){h2{font-size:25px}.num span{font-size:12px}.get{padding:12px;gap:12px}.get .qr{width:92px;height:92px}.get .st a{font-size:14px;gap:7px}.get p{font-size:14.5px}.app .show{zoom:.88}.chips button{font-size:13px;padding:0 10px}}
+@media(max-width:345px){h2{font-size:25px}.num span{font-size:12px}.get{padding:12px;gap:12px}.get .qr{width:92px;height:92px}.get .st a{font-size:14px;gap:7px}.get p{font-size:14.5px}.chips button{font-size:13px;padding:0 10px}}
 @media(max-width:600px){.ap2{min-width:0}.gt2{display:flex;width:100%;max-width:340px}.gt2 .st{flex:1;min-width:0}}
 @media(max-width:345px){.gt2{padding:12px;gap:12px}.gt2 .qr{width:84px;height:84px;flex:none}}
 @media(min-width:1251px){.awl button{gap:24px}}
@@ -403,3 +403,9 @@ section.prod,section.how,section.net,section.awd,section.say2,section.app{paddin
 @media(max-width:700px){.get .qr,.gt2 .qr{display:none}.get{display:block;width:100%;text-align:center;padding:18px 16px}.gt2{display:block;width:100%;max-width:none;padding:14px}
 .get .st,.gt2 .st{grid-template-columns:1fr 1fr;gap:10px}.get .st a,.gt2 .st a{width:100%;min-width:0;min-height:46px;padding:0 8px;font-size:15px;gap:8px}.get p{margin-bottom:12px}}
 @media(max-width:345px){.get .st,.gt2 .st{grid-template-columns:1fr}}
+/* điện thoại: thu nhỏ máy minh hoạ */
+@media(max-width:600px){.app .show{height:468px;margin-top:44px}.app .phone{zoom:.77}.app .halo{--d:min(420px,104vw)}.app .halo,.app .sun{top:170px}}
+@media(max-width:600px){.pp.a{top:64px}.pp.b{top:200px}.pp.c{top:340px}}
+@media(min-width:601px) and (max-width:920px){.say2 .ey2{margin-bottom:-18px}}
+/* trình duyệt cũ chưa hỗ trợ overflow:clip (iOS dưới 16) */
+@supports not (overflow:clip){html,body{overflow-x:hidden}}

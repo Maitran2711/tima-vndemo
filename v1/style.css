@@ -315,3 +315,6 @@ section{position:relative}
 .cards .tm{display:flex;flex-direction:column}.cards .tm blockquote{margin-bottom:20px}.cards .tm figcaption{margin-top:auto}
 .cards{cursor:grab}.cards.drag{cursor:grabbing;scroll-snap-type:none!important;-webkit-user-select:none;user-select:none}.cd{margin-top:18px}
 .ftb .appbar .d{text-wrap:balance}
+
+/* điện thoại: nút không xuống dòng, số không tràn ô */
+@media(max-width:600px){.head .btn{white-space:nowrap;padding:0 18px;font-size:15px}.num li b{font-size:clamp(17px,5.3vw,23px);white-space:nowrap}}
