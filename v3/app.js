@@ -40,7 +40,7 @@ $$('a[href="#cookie"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefau
 
 /* ===== Hero: 3 thông điệp ===== */
 const sl=$$('.slides>div'),dt=$$('.hero .dots button');let hs=0,ht;
-const arts=$$('.art'),ART=[1,0,1]; // 0 = điện thoại, 1 = nhóm khách hàng. Slide 3 tạm dùng chung hình với slide 1
+const arts=$$('.art'),ART=[0,1,1]; // 0 = điện thoại, 1 = nhóm khách hàng. Slide 3 tạm dùng chung hình với slide 2
 const hero=(i,dir=i>hs?1:-1,dx=0)=>{const old=sl[hs],now=sl[i];
  if(i!==hs){ // slide cũ trôi tiếp theo hướng kéo, slide mới đi vào từ phía ngược lại
   sl.forEach(s=>{if(s!==old)s.style.cssText=''});
