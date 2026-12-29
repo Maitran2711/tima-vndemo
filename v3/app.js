@@ -297,12 +297,13 @@ if(!calm){
  if((NHAN||thu)&&hop.showModal&&!/claude/.test(location.hostname)){
   const nho=v=>{try{if(v)sessionStorage.setItem(KEY,v);return sessionStorage.getItem(KEY)}catch{return null}};
   const TEN=['','Chưa ổn','Cần sửa','Tạm được','Tốt','Rất tốt'];
-  const mo=()=>{moi.close();f.hidden=false;ok.hidden=true;loi.textContent='';hop.showModal();hop.scrollTop=0};
+  const mo=()=>{moi.close();f.hidden=false;ok.hidden=true;loi.textContent='';hop.showModal();$('.gycu',f).scrollTop=0};
   nut.hidden=false;nut.onclick=mo;
   $$('[data-gy=mo]').forEach(b=>b.onclick=mo);$('[data-gy=sau]').onclick=()=>moi.close();$('[data-gy=dong]').onclick=()=>hop.close();
   $$('.gyx').forEach(b=>b.onclick=()=>b.closest('dialog').close());
   moi.addEventListener('click',e=>{if(e.target===moi)moi.close()});
-  f.addEventListener('change',e=>{const s=e.target.closest('fieldset');if(s)$('output',s).textContent=TEN[e.target.value]});
+  f.addEventListener('change',e=>{const s=e.target.closest('fieldset');if(s){$('output',s).textContent=TEN[e.target.value];dem()}});f.addEventListener('input',()=>loi.textContent='');
+  const dem=()=>{const n=$$('fieldset input:checked',f).length;$('.gyd b').textContent=n+'/8';$('.gyd u').style.width=n*12.5+'%'};
   if(!nho()){const o=new IntersectionObserver(e=>{if(!e[0].isIntersecting||$('dialog[open]'))return;o.disconnect();setTimeout(()=>{if(!$('dialog[open]')&&!nho()){nho('da-hien');moi.showModal()}},700)},{threshold:.6});o.observe($('.fb'))}
   f.onsubmit=async e=>{e.preventDefault();if(gui.disabled)return;const d=new FormData(f),diem={};
    $$('fieldset',f).forEach(s=>{const n=$('input',s).name,v=d.get(n);if(v)diem[n]=+v});const note=(d.get('note')||'').trim();
@@ -311,7 +312,7 @@ if(!calm){
    try{if(!NHAN)throw 0;
     const r=await fetch(NHAN,{method:'POST',signal:c.signal,body:JSON.stringify({diem,note,ten:d.get('ten'),bophan:d.get('bophan'),web:d.get('web'),thietbi:innerWidth<=700?'Điện thoại':innerWidth<=1100?'Máy tính bảng':'Máy tính',manhinh:innerWidth+' x '+innerHeight})});
     if(!(await r.json()).ok)throw 0;
-    nho('da-gui');f.reset();$$('output',f).forEach(x=>x.textContent='');f.hidden=true;ok.hidden=false;hop.scrollTop=0;ok.focus()}
+    nho('da-gui');f.reset();dem();$$('output',f).forEach(x=>x.textContent='');f.hidden=true;ok.hidden=false;ok.focus()}
    catch{loi.textContent=NHAN?'Chưa gửi được. Nội dung vẫn còn đây, anh/chị kiểm tra mạng rồi bấm gửi lại.':'Đây là bản xem thử, chưa nối với Google Sheet nên chưa gửi được.'}
    clearTimeout(t);gui.disabled=false;gui.textContent='Gửi góp ý'}}}
 }
